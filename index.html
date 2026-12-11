@@ -139,23 +139,101 @@
 
   <section id="experiment" class="section">
     <div class="section-head">
-      <h2>Light as a wave</h2>
-      <p>A small browser-based optics experiment.</p>
+      <h2>Lab</h2>
+      <p>Small browser experiments. Simplified models, not the C code running in the browser.</p>
     </div>
-    <div class="lab">
+    <div class="tabs" role="tablist" aria-label="Experiments">
+      <button role="tab" id="tab-slit" aria-controls="panel-slit" aria-selected="true">Double slit</button>
+      <button role="tab" id="tab-film" aria-controls="panel-film" aria-selected="false" tabindex="-1">Thin film</button>
+      <button role="tab" id="tab-ca" aria-controls="panel-ca" aria-selected="false" tabindex="-1">Chromatic aberration</button>
+      <button role="tab" id="tab-noise" aria-controls="panel-noise" aria-selected="false" tabindex="-1">Terrain noise</button>
+      <button role="tab" id="tab-fractal" aria-controls="panel-fractal" aria-selected="false" tabindex="-1">Mandelbrot</button>
+    </div>
+
+    <div class="lab" id="panel-slit" role="tabpanel" aria-labelledby="tab-slit">
       <div class="lab-visual">
         <canvas id="slit" width="800" height="320" role="img" aria-label="Double-slit interference intensity pattern"></canvas>
         <p class="caption">Double-slit, far-field intensity model</p>
       </div>
       <div class="lab-controls">
         <h3>Double-slit interference</h3>
-        <p>Adjust wavelength and slit spacing to see the fringe pattern change. This is a simplified analytical model, not the C renderer running in the browser.</p>
+        <p>Adjust wavelength and slit spacing to see the fringe pattern change.</p>
         <label for="wavelength">Wavelength <output id="waveValue">550 nm</output></label>
         <input id="wavelength" type="range" min="400" max="700" value="550">
         <label for="spacing">Slit spacing <output id="spacingValue">80 µm</output></label>
         <input id="spacing" type="range" min="30" max="180" value="80">
         <p class="formula">I(θ) ∝ sinc²(πa sinθ / λ) cos²(πd sinθ / λ)</p>
         <a class="text-link" href="https://github.com/mahan-mohammadi/wave_tracer">Explore the wave tracer ↗</a>
+      </div>
+    </div>
+
+    <div class="lab" id="panel-film" role="tabpanel" aria-labelledby="tab-film" hidden>
+      <div class="lab-visual">
+        <canvas id="film" width="800" height="320" role="img" aria-label="Reflected color of a thin film across viewing angles, with its reflectance spectrum"></canvas>
+        <p class="caption">Reflected color by viewing angle (left 0°, right 80°). Curve: reflectance at normal incidence, 400–700 nm.</p>
+      </div>
+      <div class="lab-controls">
+        <h3>Thin-film interference</h3>
+        <p>Soap bubbles and oil slicks get their color from light reflecting off the top and bottom of a thin layer. Change the thickness and refractive index to shift the colors.</p>
+        <label for="filmD">Thickness <output id="filmDValue">300 nm</output></label>
+        <input id="filmD" type="range" min="50" max="1200" step="10" value="300">
+        <label for="filmN">Refractive index <output id="filmNValue">1.33</output></label>
+        <input id="filmN" type="range" min="100" max="250" value="133">
+        <p class="formula">R(λ) ∝ sin²(2π n d cosθₜ / λ)</p>
+        <a class="text-link" href="https://github.com/mahan-mohammadi/wave_tracer">Thin-film effects in the wave tracer ↗</a>
+      </div>
+    </div>
+
+    <div class="lab" id="panel-ca" role="tabpanel" aria-labelledby="tab-ca" hidden>
+      <div class="lab-visual">
+        <canvas id="ca" width="640" height="320" role="img" aria-label="Test pattern with red and blue channels displaced"></canvas>
+        <p class="caption">Synthetic test pattern, red and blue channels displaced in opposite directions</p>
+      </div>
+      <div class="lab-controls">
+        <h3>Chromatic aberration</h3>
+        <p>The red and blue channels are sampled at opposite offsets while green stays put. Radial mode grows the offset toward the edges, like a real lens.</p>
+        <label for="caAmount">Displacement <output id="caValue">8 px</output></label>
+        <input id="caAmount" type="range" min="0" max="24" value="8">
+        <label class="check"><input id="caRadial" type="checkbox" checked> Radial (lens-like)</label>
+        <a class="text-link" href="https://github.com/mahan-mohammadi/chromatic_aberration">Chromatic Aberration project ↗</a>
+      </div>
+    </div>
+
+    <div class="lab" id="panel-noise" role="tabpanel" aria-labelledby="tab-noise" hidden>
+      <div class="lab-visual">
+        <canvas id="noise" width="400" height="200" role="img" aria-label="Shaded heightfield generated with fractal Brownian motion"></canvas>
+        <p class="caption">Heightfield from value-noise fBm, with simple hillshading</p>
+      </div>
+      <div class="lab-controls">
+        <h3>Terrain noise</h3>
+        <p>Fractal Brownian motion layers noise at doubling frequencies. Each octave adds finer detail, and persistence controls how strongly.</p>
+        <label for="octaves">Octaves <output id="octavesValue">6</output></label>
+        <input id="octaves" type="range" min="1" max="8" value="6">
+        <label for="persistence">Persistence <output id="persistenceValue">0.50</output></label>
+        <input id="persistence" type="range" min="25" max="75" value="50">
+        <label class="check"><input id="ridged" type="checkbox"> Ridged noise</label>
+        <button class="btn small" id="reseed" type="button">New seed</button>
+        <a class="text-link" href="https://github.com/mahan-mohammadi/Procedural-Terrain-Generator">Procedural Terrain project ↗</a>
+      </div>
+    </div>
+
+    <div class="lab" id="panel-fractal" role="tabpanel" aria-labelledby="tab-fractal" hidden>
+      <div class="lab-visual">
+        <canvas id="fractal" width="560" height="350" role="img" aria-label="Interactive Mandelbrot set"></canvas>
+        <p class="caption">Drag to pan, scroll to zoom. Smooth iteration coloring.</p>
+      </div>
+      <div class="lab-controls">
+        <h3>Mandelbrot explorer</h3>
+        <p>A 2D slice of the same escape-time idea behind the Mandelbulb. Deeper zooms need more iterations to keep detail.</p>
+        <label for="iters">Iterations <output id="itersValue">120</output></label>
+        <input id="iters" type="range" min="40" max="600" step="10" value="120">
+        <p class="readout" id="zoomValue">Zoom ×1</p>
+        <div class="btn-row">
+          <button class="btn small" id="zoomIn" type="button">Zoom in</button>
+          <button class="btn small" id="zoomOut" type="button">Zoom out</button>
+          <button class="btn small" id="resetView" type="button">Reset</button>
+        </div>
+        <a class="text-link" href="https://github.com/mahan-mohammadi/mandelbulb">Mandelbulb project ↗</a>
       </div>
     </div>
   </section>

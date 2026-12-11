@@ -165,3 +165,170 @@ q('#loadRepos').addEventListener('click', async () => {
     status.textContent = 'Could not load repositories. Use the full GitHub index link above.';
   } finally { btn.disabled = false; }
 });
+
+/* ---------- Lab: tabs (experiments start rendering when first opened) ---------- */
+const labInit = { film: initFilm, ca: initCA, noise: initNoise, fractal: initFractal };
+const tabs = [...document.querySelectorAll('[role="tab"]')];
+function showTab(tab) {
+  tabs.forEach(t => {
+    const on = t === tab;
+    t.setAttribute('aria-selected', String(on));
+    t.tabIndex = on ? 0 : -1;
+    q('#' + t.getAttribute('aria-controls')).hidden = !on;
+  });
+  const key = tab.id.replace('tab-', '');
+  if (labInit[key]) { labInit[key](); delete labInit[key]; }
+}
+tabs.forEach((t, i) => {
+  t.addEventListener('click', () => showTab(t));
+  t.addEventListener('keydown', e => {
+    const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    if (!d) return;
+    const n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); showTab(n); e.preventDefault();
+  });
+});
+
+/* ---------- Thin-film interference ---------- */
+function initFilm() {
+  const c = q('#film'), ctx = c.getContext('2d'), w = c.width, h = c.height;
+  const lams = []; for (let l = 400; l <= 700; l += 10) lams.push(l);
+  const cols = lams.map(wavelengthRGB), white = [0, 1, 2].map(k => cols.reduce((s, v) => s + v[k], 0));
+  function draw() {
+    const d = Number(q('#filmD').value), n = Number(q('#filmN').value) / 100;
+    q('#filmDValue').textContent = d + ' nm'; q('#filmNValue').textContent = n.toFixed(2);
+    ctx.fillStyle = '#16161e'; ctx.fillRect(0, 0, w, h);
+    const stripH = h * .66;
+    for (let x = 0; x < w; x++) {
+      const th = (x / w) * 80 * Math.PI / 180, st = Math.sin(th) / n, ct = Math.sqrt(1 - st * st), acc = [0, 0, 0];
+      lams.forEach((l, i) => {
+        const R = Math.sin(2 * Math.PI * n * d * ct / l) ** 2;
+        for (let k = 0; k < 3; k++) acc[k] += R * cols[i][k];
+      });
+      const rgb = acc.map((v, k) => Math.round(255 * Math.min(1, Math.pow(2 * v / white[k], .85))));
+      ctx.fillStyle = `rgb(${rgb[0]},${rgb[1]},${rgb[2]})`; ctx.fillRect(x, 0, 1, stripH);
+    }
+    const top = stripH + 18, base = h - 14;
+    ctx.strokeStyle = '#7aa2f7'; ctx.lineWidth = 2; ctx.beginPath();
+    for (let x = 0; x < w; x++) {
+      const l = 400 + 300 * x / w, R = Math.sin(2 * Math.PI * n * d / l) ** 2, y = base - R * (base - top);
+      x ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+    }
+    ctx.stroke();
+  }
+  q('#filmD').addEventListener('input', draw); q('#filmN').addEventListener('input', draw); draw();
+}
+
+/* ---------- Chromatic aberration ---------- */
+function initCA() {
+  const c = q('#ca'), ctx = c.getContext('2d'), w = c.width, h = c.height;
+  const src = document.createElement('canvas'); src.width = w; src.height = h;
+  const s = src.getContext('2d');
+  s.fillStyle = '#16161e'; s.fillRect(0, 0, w, h);
+  s.strokeStyle = '#c0caf5'; s.lineWidth = 2;
+  for (let x = 0; x <= w; x += 40) { s.beginPath(); s.moveTo(x, 0); s.lineTo(x, h); s.stroke(); }
+  for (let y = 0; y <= h; y += 40) { s.beginPath(); s.moveTo(0, y); s.lineTo(w, y); s.stroke(); }
+  s.lineWidth = 3;
+  [60, 120, 180].forEach(r => { s.beginPath(); s.arc(w / 2, h / 2, r, 0, 7); s.stroke(); });
+  s.fillStyle = '#c0caf5'; s.font = '700 72px "JetBrains Mono", monospace'; s.textAlign = 'center'; s.textBaseline = 'middle';
+  s.fillText('Aa', w / 2, h / 2);
+  const sd = s.getImageData(0, 0, w, h).data, im = ctx.createImageData(w, h);
+  function draw() {
+    const amt = Number(q('#caAmount').value), radial = q('#caRadial').checked, cx = w / 2, cy = h / 2;
+    q('#caValue').textContent = amt + ' px';
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const ox = radial ? (x - cx) / cx * amt : amt, oy = radial ? (y - cy) / cy * amt : 0, p = 4 * (y * w + x);
+      const xr = Math.min(w - 1, Math.max(0, Math.round(x - ox))), yr = Math.min(h - 1, Math.max(0, Math.round(y - oy)));
+      const xb = Math.min(w - 1, Math.max(0, Math.round(x + ox))), yb = Math.min(h - 1, Math.max(0, Math.round(y + oy)));
+      im.data[p] = sd[4 * (yr * w + xr)]; im.data[p + 1] = sd[p + 1]; im.data[p + 2] = sd[4 * (yb * w + xb) + 2]; im.data[p + 3] = 255;
+    }
+    ctx.putImageData(im, 0, 0);
+  }
+  q('#caAmount').addEventListener('input', draw); q('#caRadial').addEventListener('change', draw); draw();
+}
+
+/* ---------- fBm terrain noise ---------- */
+function initNoise() {
+  const c = q('#noise'), ctx = c.getContext('2d'), w = c.width, h = c.height, im = ctx.createImageData(w, h), hm = new Float32Array(w * h);
+  let seed = 7;
+  const hash = (x, y) => { let n = Math.imul(x, 374761393) + Math.imul(y, 668265263) + Math.imul(seed, 1442695041); n = Math.imul(n ^ (n >>> 13), 1274126177); return ((n ^ (n >>> 16)) >>> 0) / 4294967295; };
+  const sm = t => t * t * (3 - 2 * t);
+  function vnoise(x, y) {
+    const xi = Math.floor(x), yi = Math.floor(y), fx = sm(x - xi), fy = sm(y - yi);
+    const a = hash(xi, yi), b = hash(xi + 1, yi), c2 = hash(xi, yi + 1), d = hash(xi + 1, yi + 1);
+    return a + (b - a) * fx + (c2 - a) * fy + (a - b - c2 + d) * fx * fy;
+  }
+  const STOPS = [T.deep, T.mid, T.blue, T.purple, T.fg];
+  function draw() {
+    const oct = Number(q('#octaves').value), pers = Number(q('#persistence').value) / 100, ridged = q('#ridged').checked;
+    q('#octavesValue').textContent = oct; q('#persistenceValue').textContent = pers.toFixed(2);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      let amp = 1, freq = 3, sum = 0, norm = 0;
+      for (let o = 0; o < oct; o++) {
+        let n = vnoise(x / w * freq, y / w * freq);
+        if (ridged) { n = 1 - Math.abs(2 * n - 1); n *= n; }
+        sum += amp * n; norm += amp; amp *= pers; freq *= 2;
+      }
+      hm[y * w + x] = sum / norm;
+    }
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const i = y * w + x, hv = hm[i];
+      const nw = hm[Math.max(0, y - 1) * w + Math.max(0, x - 1)], se = hm[Math.min(h - 1, y + 1) * w + Math.min(w - 1, x + 1)];
+      const shade = Math.min(1.3, Math.max(.5, .85 + (nw - se) * 14)), col = ramp((hv - .2) / (ridged ? .7 : .6), STOPS), p = 4 * i;
+      im.data[p] = col[0] * shade; im.data[p + 1] = col[1] * shade; im.data[p + 2] = col[2] * shade; im.data[p + 3] = 255;
+    }
+    ctx.putImageData(im, 0, 0);
+  }
+  ['octaves', 'persistence'].forEach(id => q('#' + id).addEventListener('input', draw));
+  q('#ridged').addEventListener('change', draw);
+  q('#reseed').addEventListener('click', () => { seed = Math.floor(Math.random() * 1e6); draw(); });
+  draw();
+}
+
+/* ---------- Mandelbrot explorer ---------- */
+function initFractal() {
+  const c = q('#fractal'), ctx = c.getContext('2d'), w = c.width, h = c.height, im = ctx.createImageData(w, h);
+  const HOME = { x: -.55, y: 0, s: 3.2 };
+  let view = { ...HOME }, queued = false;
+  const STOPS = [T.deep, T.mid, T.blue, T.purple, T.fg];
+  function render() {
+    queued = false;
+    const max = Number(q('#iters').value), scale = view.s / w;
+    q('#itersValue').textContent = max;
+    q('#zoomValue').textContent = 'Zoom ×' + (HOME.s / view.s).toLocaleString('en', { maximumFractionDigits: HOME.s / view.s < 10 ? 1 : 0 });
+    for (let py = 0; py < h; py++) for (let px = 0; px < w; px++) {
+      const X = view.x + (px - w / 2) * scale, Y = view.y + (py - h / 2) * scale;
+      let zx = 0, zy = 0, i = 0;
+      while (i < max && zx * zx + zy * zy < 65536) { const t = zx * zx - zy * zy + X; zy = 2 * zx * zy + Y; zx = t; i++; }
+      const p = 4 * (py * w + px);
+      let col = T.deep;
+      if (i < max) { const nu = i + 1 - Math.log2(Math.log(Math.hypot(zx, zy))); col = ramp(.5 - .5 * Math.cos(nu * .12), STOPS); }
+      im.data[p] = col[0]; im.data[p + 1] = col[1]; im.data[p + 2] = col[2]; im.data[p + 3] = 255;
+    }
+    ctx.putImageData(im, 0, 0);
+  }
+  const schedule = () => { if (!queued) { queued = true; requestAnimationFrame(render); } };
+  function zoomAt(f, px, py) {
+    const sc = view.s / w, X = view.x + (px - w / 2) * sc, Y = view.y + (py - h / 2) * sc;
+    view.s = Math.min(4, Math.max(1e-12, view.s * f));
+    const ns = view.s / w; view.x = X - (px - w / 2) * ns; view.y = Y - (py - h / 2) * ns; schedule();
+  }
+  let drag = null;
+  c.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY }; c.setPointerCapture(e.pointerId); });
+  c.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const r = c.getBoundingClientRect(), k = w / r.width, sc = view.s / w;
+    view.x -= (e.clientX - drag.x) * k * sc; view.y -= (e.clientY - drag.y) * k * sc;
+    drag = { x: e.clientX, y: e.clientY }; schedule();
+  });
+  ['pointerup', 'pointercancel'].forEach(ev => c.addEventListener(ev, () => { drag = null; }));
+  c.addEventListener('wheel', e => {
+    e.preventDefault();
+    const r = c.getBoundingClientRect();
+    zoomAt(Math.exp(e.deltaY * .0015), (e.clientX - r.left) * w / r.width, (e.clientY - r.top) * h / r.height);
+  }, { passive: false });
+  q('#zoomIn').addEventListener('click', () => zoomAt(.5, w / 2, h / 2));
+  q('#zoomOut').addEventListener('click', () => zoomAt(2, w / 2, h / 2));
+  q('#resetView').addEventListener('click', () => { view = { ...HOME }; schedule(); });
+  q('#iters').addEventListener('input', schedule);
+  render();
+}

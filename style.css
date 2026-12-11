@@ -184,3 +184,20 @@ footer { border-top: 1px solid var(--line); padding: 32px 0 44px; }
   html { scroll-behavior: auto; }
   * { transition: none !important; }
 }
+
+/* Lab tabs and extra controls */
+.lab[hidden] { display: none; }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 18px; }
+.tabs button { border: 1px solid var(--line-strong); background: transparent; color: var(--ink-soft); padding: 8px 16px; border-radius: 8px; font-size: 14px; }
+.tabs button:hover { border-color: var(--blue); color: var(--ink); }
+.tabs button[aria-selected="true"] { background: var(--surface-2); color: var(--ink); border-color: var(--blue); }
+.btn.small { padding: 6px 12px; font-size: 13px; }
+.btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0; }
+.lab-controls .btn.small { margin: 18px 12px 18px 0; }
+.lab-controls .btn-row .btn.small { margin: 0; }
+.lab-controls .check { justify-content: flex-start; align-items: center; gap: 10px; font: 13px var(--mono); color: var(--ink-soft); }
+.lab-controls .check input { accent-color: var(--blue); margin: 0; }
+.lab-controls .text-link { display: block; margin-top: 6px; }
+.readout { font: 13px var(--mono); color: var(--cyan) !important; margin: 18px 0 0; }
+#fractal { cursor: grab; touch-action: none; }
+#fractal:active { cursor: grabbing; }
