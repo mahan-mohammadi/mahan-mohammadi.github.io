@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
-<link rel="stylesheet" href="style.css">
-<script src="main.js" defer></script>
+<link rel="stylesheet" href="style.css?v=4">
+<script src="main.js?v=4" defer></script>
 </head>
 <body>
 <a class="skip" href="#projects">Skip to projects</a>
@@ -65,7 +65,7 @@
           <h3>OpenGL Rasterizer</h3>
           <p>C++20 rendering with physically based materials, environment lighting, soft shadows and a suite of post-processing effects.</p>
           <ul class="tags"><li>C++20</li><li>OpenGL</li><li>PBR</li><li>SSAO</li></ul>
-          <div class="project-links"><a href="https://github.com/mahan-mohammadi/OpenGL_Rasterizer">Source &amp; documentation ↗</a></div>
+          <div class="project-links"><a href="https://github.com/mahan-mohammadi/OpenGL_Rasterizer">Source &amp; documentation ↗</a><a href="#experiment" data-tab="rt">Live renderer demo</a></div>
         </div>
       </article>
 
@@ -120,7 +120,7 @@
           <h3>Kuwahara Filter</h3>
           <p>Edge-aware smoothing with classic and anisotropic filtering modes.</p>
           <ul class="tags"><li>C</li><li>Structure tensor</li><li>OpenMP</li></ul>
-          <div class="project-links"><a href="https://github.com/mahan-mohammadi/Kuwahara-Filter">Source &amp; documentation ↗</a></div>
+          <div class="project-links"><a href="https://github.com/mahan-mohammadi/Kuwahara-Filter">Source &amp; documentation ↗</a><a href="#experiment" data-tab="kuw">Try it in the lab</a></div>
         </div>
       </article>
 
@@ -148,6 +148,8 @@
       <button role="tab" id="tab-ca" aria-controls="panel-ca" aria-selected="false" tabindex="-1">Chromatic aberration</button>
       <button role="tab" id="tab-noise" aria-controls="panel-noise" aria-selected="false" tabindex="-1">Terrain noise</button>
       <button role="tab" id="tab-fractal" aria-controls="panel-fractal" aria-selected="false" tabindex="-1">Mandelbrot</button>
+      <button role="tab" id="tab-kuw" aria-controls="panel-kuw" aria-selected="false" tabindex="-1">Kuwahara filter</button>
+      <button role="tab" id="tab-rt" aria-controls="panel-rt" aria-selected="false" tabindex="-1">Real-time renderer</button>
     </div>
 
     <div class="lab" id="panel-slit" role="tabpanel" aria-labelledby="tab-slit">
@@ -234,6 +236,49 @@
           <button class="btn small" id="resetView" type="button">Reset</button>
         </div>
         <a class="text-link" href="https://github.com/mahan-mohammadi/mandelbulb">Mandelbulb project ↗</a>
+      </div>
+    </div>
+
+    <div class="lab" id="panel-kuw" role="tabpanel" aria-labelledby="tab-kuw" hidden>
+      <div class="lab-visual">
+        <canvas id="kuw" width="320" height="200" role="img" aria-label="Test image with the Kuwahara filter applied to the right of the divider"></canvas>
+        <p class="caption" id="kuwCaption">Original on the left, filtered on the right. Runs entirely in your browser.</p>
+      </div>
+      <div class="lab-controls">
+        <h3>Kuwahara filter</h3>
+        <p>An edge-preserving smoothing filter that gives photos a painted look. The classic version picks the calmest of four quadrants around each pixel. The anisotropic version bends its sampling shape along local edges.</p>
+        <label for="kuwMode">Mode</label>
+        <select id="kuwMode"><option value="classic">Classic (4 quadrants)</option><option value="aniso" selected>Anisotropic (follows edges)</option></select>
+        <label for="kuwR">Radius <output id="kuwRValue">5 px</output></label>
+        <input id="kuwR" type="range" min="2" max="8" value="5">
+        <label for="kuwSplit">Compare <output id="kuwSplitValue">50%</output></label>
+        <input id="kuwSplit" type="range" min="0" max="100" value="50">
+        <label for="kuwFile">Use your own image (stays on your device)</label>
+        <input id="kuwFile" type="file" accept="image/*">
+        <a class="text-link" href="https://github.com/mahan-mohammadi/Kuwahara-Filter">Kuwahara Filter project ↗</a>
+      </div>
+    </div>
+
+    <div class="lab" id="panel-rt" role="tabpanel" aria-labelledby="tab-rt" hidden>
+      <div class="lab-visual">
+        <canvas id="rt" width="640" height="400" tabindex="0" role="img" aria-label="Real-time rendered scene with a sphere, a box and a torus. Drag or use the arrow keys to orbit."></canvas>
+        <p class="caption" id="rtCaption">Raymarched in a fragment shader on your GPU, <output id="rtFps">starting</output>. Drag to orbit.</p>
+      </div>
+      <div class="lab-controls">
+        <h3>Real-time renderer</h3>
+        <p>A small WebGL scene with GGX specular shading, soft shadows, ambient occlusion and sky reflections. It raymarches distance fields instead of rasterizing triangles, so it is a cousin of the OpenGL Rasterizer, not the same engine.</p>
+        <label for="rtRough">Roughness <output id="rtRoughValue">0.30</output></label>
+        <input id="rtRough" type="range" min="5" max="100" value="30">
+        <label for="rtMetal">Metalness <output id="rtMetalValue">0.40</output></label>
+        <input id="rtMetal" type="range" min="0" max="100" value="40">
+        <label for="rtLight">Light direction <output id="rtLightValue">40°</output></label>
+        <input id="rtLight" type="range" min="0" max="360" value="40">
+        <label for="rtScale">Resolution <output id="rtScaleValue">75%</output></label>
+        <input id="rtScale" type="range" min="40" max="100" value="75">
+        <label class="check"><input id="rtShadow" type="checkbox" checked> Soft shadows</label>
+        <label class="check"><input id="rtAO" type="checkbox" checked> Ambient occlusion</label>
+        <label class="check"><input id="rtSpin" type="checkbox" checked> Auto-rotate</label>
+        <a class="text-link" href="https://github.com/mahan-mohammadi/OpenGL_Rasterizer">OpenGL Rasterizer project ↗</a>
       </div>
     </div>
   </section>

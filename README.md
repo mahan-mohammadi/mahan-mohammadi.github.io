@@ -1,6 +1,6 @@
 # Mahan / Lab — GitHub Pages portfolio
 
-Static portfolio, themed with Tokyo Night colors, with seven curated projects, a tabbed lab of five interactive demos (double slit, thin film, chromatic aberration, terrain noise, Mandelbrot), category filters, and an optional public GitHub repository browser. No frameworks, build step, API keys, or server required. The Invisible Cloth image and GIF are local assets. Other project card graphics are labeled conceptual illustrations, not claimed renderer outputs.
+Static portfolio, themed with Tokyo Night colors, with seven curated projects, a tabbed lab of seven interactive demos (double slit, thin film, chromatic aberration, terrain noise, Mandelbrot, Kuwahara filter, WebGL real-time renderer), category filters, and an optional public GitHub repository browser. No frameworks, build step, API keys, or server required. The Invisible Cloth image and GIF are local assets. Other project card graphics are labeled conceptual illustrations, not claimed renderer outputs.
 
 ## Preview locally
 
