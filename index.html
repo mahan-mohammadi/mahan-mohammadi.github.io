@@ -1,14 +1,182 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Selected graphics, computational optics and image processing projects by mahan-mohammadi."><meta name="theme-color" content="#101619"><title>Mahan Mohammadi — Graphics &amp; Computing</title><link rel="stylesheet" href="style.css"><script src="main.js" defer></script></head>
-<body><a class="skip" href="#projects">Skip to projects</a><header><nav class="wrap" aria-label="Main navigation"><a class="brand" href="#top"><span class="mark">M<span>.</span></span> mahan / lab</a><div class="navlinks"><a href="#projects">Projects</a><a href="#experiment">Lab</a><a href="#repositories">Repositories</a><a href="https://github.com/mahan-mohammadi">GitHub ↗</a></div></nav></header>
-<main id="top" class="wrap"><section class="hero"><div><p class="eyebrow"><span class="dot"></span> INDEPENDENT SOFTWARE PROJECTS</p><h1>Code meets<br><em>light &amp; geometry.</em></h1><p class="lead">A collection of experiments in real-time rendering, computational optics, procedural worlds and high-performance image processing.</p><div class="actions"><a class="primary" href="#projects">Explore projects <span>↓</span></a><a class="secondary" href="https://github.com/mahan-mohammadi">View GitHub ↗</a></div><div class="stack"><span>C / C++20</span><span>OpenGL</span><span>OpenMP</span><span>Linux</span></div></div><div class="hero-art" aria-label="Decorative mathematical interference pattern"><canvas id="heroCanvas" width="640" height="470" aria-hidden="true"></canvas><div class="art-label"><span>FIG. 01 / WAVE FIELD</span><span>PROCEDURAL STUDY</span></div></div></section>
-<section id="projects" class="section"><div class="section-head"><div><p class="eyebrow">01 / SELECTED WORK</p><h2>Project index<span>.</span></h2></div><p>From low-level algorithms to complete renderers.</p></div><div class="filters" aria-label="Filter projects"><button data-filter="all" aria-pressed="true">All</button><button data-filter="rendering" aria-pressed="false">Rendering</button><button data-filter="optics" aria-pressed="false">Optics</button><button data-filter="image" aria-pressed="false">Image processing</button></div><div class="projects" id="projectGrid">
-<article class="project" data-category="rendering"><div class="visual raster"><canvas class="thumbnail" data-art="raster" width="560" height="280" aria-hidden="true"></canvas><span class="visual-label">CONCEPT ILLUSTRATION</span><span class="index">01</span></div><div class="project-body"><p class="eyebrow">Real-time graphics engine</p><h3>OpenGL Rasterizer</h3><p>C++20 rendering with physically based materials, environment lighting, soft shadows and a suite of post-processing effects.</p><div class="tags">C++20 · OpenGL · PBR · SSAO</div><div class="project-links"><a href="https://github.com/mahan-mohammadi/OpenGL_Rasterizer">Source &amp; documentation ↗</a></div></div></article>
-<article class="project" data-category="optics"><div class="visual wave"><canvas class="thumbnail" data-art="wave" width="560" height="280" aria-hidden="true"></canvas><span class="visual-label">CONCEPT ILLUSTRATION</span><span class="index">02</span></div><div class="project-body"><p class="eyebrow">Computational optics</p><h3>Wave Tracer</h3><p>A wave-optical renderer exploring interference, diffraction, spectral transport and thin-film effects.</p><div class="tags">C · OpenMP · Wave optics</div><div class="project-links"><a href="https://github.com/mahan-mohammadi/wave_tracer">Source &amp; documentation ↗</a></div></div></article>
-<article class="project" data-category="image"><div class="visual cloth"><img src="assets/demo.png" alt="Synthetic green cloth input and actual composited output" loading="lazy"><span class="index">03</span></div><div class="project-body"><p class="eyebrow">Real-time computer vision</p><h3>Invisible Cloth</h3><p>CPU-based chroma-key compositing with HSV masks, temporal smoothing and a captured clean background.</p><div class="tags">C++20 · FFmpeg · OpenMP</div><div class="project-links"><a href="https://github.com/mahan-mohammadi/chroma_key">Source &amp; documentation ↗</a><a href="assets/demo.gif">Animated demo ↗</a></div></div></article>
-<article class="project" data-category="rendering"><div class="visual terrain"><canvas class="thumbnail" data-art="terrain" width="560" height="280" aria-hidden="true"></canvas><span class="visual-label">CONCEPT ILLUSTRATION</span><span class="index">04</span></div><div class="project-body"><p class="eyebrow">Procedural graphics</p><h3>Procedural Terrain</h3><p>Noise-driven landscapes, material blending and CPU heightfield ray marching.</p><div class="tags">C · fBm · OpenMP</div><div class="project-links"><a href="https://github.com/mahan-mohammadi/Procedural-Terrain-Generator">Source &amp; documentation ↗</a></div></div></article>
-<article class="project" data-category="rendering"><div class="visual fractal"><canvas class="thumbnail" data-art="fractal" width="560" height="280" aria-hidden="true"></canvas><span class="visual-label">CONCEPT ILLUSTRATION</span><span class="index">05</span></div><div class="project-body"><p class="eyebrow">Fractal rendering</p><h3>Mandelbulb</h3><p>CPU-based rendering of three-dimensional fractal structures with parallel computation.</p><div class="tags">C · Fractals · OpenMP</div><div class="project-links"><a href="https://github.com/mahan-mohammadi/mandelbulb">Source &amp; documentation ↗</a></div></div></article>
-<article class="project" data-category="image"><div class="visual kuwahara"><canvas class="thumbnail" data-art="kuwahara" width="560" height="280" aria-hidden="true"></canvas><span class="visual-label">CONCEPT ILLUSTRATION</span><span class="index">06</span></div><div class="project-body"><p class="eyebrow">Image processing</p><h3>Kuwahara Filter</h3><p>Edge-aware smoothing with classic and anisotropic filtering modes.</p><div class="tags">C · Structure tensor · OpenMP</div><div class="project-links"><a href="https://github.com/mahan-mohammadi/Kuwahara-Filter">Source &amp; documentation ↗</a></div></div></article>
-<article class="project" data-category="image"><div class="visual chroma"><canvas class="thumbnail" data-art="chroma" width="560" height="280" aria-hidden="true"></canvas><span class="visual-label">CONCEPT ILLUSTRATION</span><span class="index">07</span></div><div class="project-body"><p class="eyebrow">Image processing</p><h3>Chromatic Aberration</h3><p>A parallel RGB channel displacement effect for binary PPM images.</p><div class="tags">C · RGB · OpenMP</div><div class="project-links"><a href="https://github.com/mahan-mohammadi/chromatic_aberration">Source &amp; documentation ↗</a></div></div></article>
-</div></section><section id="experiment" class="section"><div class="section-head"><div><p class="eyebrow">02 / INTERACTIVE LAB</p><h2>Light as a wave<span>.</span></h2></div><p>A small browser-based optics experiment.</p></div><div class="lab"><div class="lab-visual"><canvas id="slit" width="800" height="320" aria-label="Illustration of double-slit interference intensity"></canvas><p class="art-label">DOUBLE-SLIT / FAR-FIELD INTENSITY MODEL</p></div><div class="lab-controls"><h3>Double-slit interference</h3><p>Adjust wavelength and slit spacing to see the fringe pattern change. This is a simplified analytical model, not the C renderer running in the browser.</p><label for="wavelength">Wavelength <output id="waveValue">550 nm</output></label><input id="wavelength" type="range" min="400" max="700" value="550"><label for="spacing">Slit spacing <output id="spacingValue">80 µm</output></label><input id="spacing" type="range" min="30" max="180" value="80"><p class="formula">I(θ) ∝ sinc²(πa sinθ / λ) cos²(πd sinθ / λ)</p><a href="https://github.com/mahan-mohammadi/wave_tracer">Explore the wave tracer ↗</a></div></div></section>
-<section id="repositories" class="section"><div class="section-head"><div><p class="eyebrow">03 / OPEN SOURCE</p><h2>More repositories<span>.</span></h2></div><a href="https://github.com/mahan-mohammadi?tab=repositories">Full GitHub index ↗</a></div><p id="repoStatus" role="status">Load the public repository list directly from GitHub.</p><button id="loadRepos" class="secondary">Load repositories</button><div id="repoGrid" class="repo-grid"></div></section></main><footer><div class="wrap foot"><span>MAHAN MOHAMMADI / PROJECT PORTFOLIO</span><a href="#top">Back to top ↑</a><a href="https://github.com/mahan-mohammadi">GitHub ↗</a></div></footer></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Selected graphics, computational optics and image processing projects by Mahan Mohammadi.">
+<meta name="theme-color" content="#1a1b26">
+<title>Mahan Mohammadi — Graphics &amp; Computing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#projects">Skip to projects</a>
+<header>
+  <nav class="wrap" aria-label="Main navigation">
+    <a class="brand" href="#top"><i aria-hidden="true"></i>mahan-mohammadi</a>
+    <div class="navlinks">
+      <a href="#projects">Projects</a>
+      <a href="#experiment">Lab</a>
+      <a href="#repositories">Repositories</a>
+      <a href="https://github.com/mahan-mohammadi">GitHub ↗</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top" class="wrap">
+  <section class="hero">
+    <div>
+      <h1>Graphics, optics and image processing, written from scratch.</h1>
+      <p class="lead">Independent experiments in real-time rendering, computational optics, procedural worlds and high-performance image filters.</p>
+      <div class="actions">
+        <a class="btn primary" href="#projects">Explore projects</a>
+        <a class="btn" href="https://github.com/mahan-mohammadi">View GitHub ↗</a>
+      </div>
+      <ul class="stack" aria-label="Main technologies">
+        <li>C / C++20</li><li>OpenGL</li><li>OpenMP</li><li>Linux</li>
+      </ul>
+    </div>
+    <figure class="hero-art">
+      <canvas id="heroCanvas" width="320" height="240" role="img" aria-label="Animated interference pattern from two wave sources"></canvas>
+      <figcaption>Two-source wave interference, rendered live. Move your pointer to shift the sources.</figcaption>
+    </figure>
+  </section>
+
+  <section id="projects" class="section">
+    <div class="section-head">
+      <h2>Selected projects</h2>
+      <p>From low-level algorithms to complete renderers.</p>
+    </div>
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button data-filter="all" aria-pressed="true">All</button>
+      <button data-filter="rendering" aria-pressed="false">Rendering</button>
+      <button data-filter="optics" aria-pressed="false">Optics</button>
+      <button data-filter="image" aria-pressed="false">Image processing</button>
+    </div>
+
+    <div class="projects" id="projectGrid">
+      <article class="project featured" data-category="rendering">
+        <div class="visual"><canvas class="thumbnail" data-art="raster" width="560" height="280" aria-hidden="true"></canvas><span class="visual-label">concept illustration</span></div>
+        <div class="project-body">
+          <p class="kind">Real-time graphics engine</p>
+          <h3>OpenGL Rasterizer</h3>
+          <p>C++20 rendering with physically based materials, environment lighting, soft shadows and a suite of post-processing effects.</p>
+          <ul class="tags"><li>C++20</li><li>OpenGL</li><li>PBR</li><li>SSAO</li></ul>
+          <div class="project-links"><a href="https://github.com/mahan-mohammadi/OpenGL_Rasterizer">Source &amp; documentation ↗</a></div>
+        </div>
+      </article>
+
+      <article class="project" data-category="optics">
+        <div class="visual"><canvas class="thumbnail" data-art="wave" width="560" height="280" aria-hidden="true"></canvas><span class="visual-label">concept illustration</span></div>
+        <div class="project-body">
+          <p class="kind">Computational optics</p>
+          <h3>Wave Tracer</h3>
+          <p>A wave-optical renderer exploring interference, diffraction, spectral transport and thin-film effects.</p>
+          <ul class="tags"><li>C</li><li>OpenMP</li><li>Wave optics</li></ul>
+          <div class="project-links"><a href="https://github.com/mahan-mohammadi/wave_tracer">Source &amp; documentation ↗</a></div>
+        </div>
+      </article>
+
+      <article class="project" data-category="image">
+        <div class="visual"><img src="assets/demo.png" alt="Synthetic green cloth input and actual composited output" loading="lazy"></div>
+        <div class="project-body">
+          <p class="kind">Real-time computer vision</p>
+          <h3>Invisible Cloth</h3>
+          <p>CPU-based chroma-key compositing with HSV masks, temporal smoothing and a captured clean background.</p>
+          <ul class="tags"><li>C++20</li><li>FFmpeg</li><li>OpenMP</li></ul>
+          <div class="project-links"><a href="https://github.com/mahan-mohammadi/chroma_key">Source &amp; documentation ↗</a><a href="assets/demo.gif">Animated demo ↗</a></div>
+        </div>
+      </article>
+
+      <article class="project" data-category="rendering">
+        <div class="visual"><canvas class="thumbnail" data-art="terrain" width="560" height="280" aria-hidden="true"></canvas><span class="visual-label">concept illustration</span></div>
+        <div class="project-body">
+          <p class="kind">Procedural graphics</p>
+          <h3>Procedural Terrain</h3>
+          <p>Noise-driven landscapes, material blending and CPU heightfield ray marching.</p>
+          <ul class="tags"><li>C</li><li>fBm</li><li>OpenMP</li></ul>
+          <div class="project-links"><a href="https://github.com/mahan-mohammadi/Procedural-Terrain-Generator">Source &amp; documentation ↗</a></div>
+        </div>
+      </article>
+
+      <article class="project" data-category="rendering">
+        <div class="visual"><canvas class="thumbnail" data-art="fractal" width="560" height="280" aria-hidden="true"></canvas><span class="visual-label">concept illustration</span></div>
+        <div class="project-body">
+          <p class="kind">Fractal rendering</p>
+          <h3>Mandelbulb</h3>
+          <p>CPU-based rendering of three-dimensional fractal structures with parallel computation.</p>
+          <ul class="tags"><li>C</li><li>Fractals</li><li>OpenMP</li></ul>
+          <div class="project-links"><a href="https://github.com/mahan-mohammadi/mandelbulb">Source &amp; documentation ↗</a></div>
+        </div>
+      </article>
+
+      <article class="project" data-category="image">
+        <div class="visual"><canvas class="thumbnail" data-art="kuwahara" width="560" height="280" aria-hidden="true"></canvas><span class="visual-label">concept illustration</span></div>
+        <div class="project-body">
+          <p class="kind">Image processing</p>
+          <h3>Kuwahara Filter</h3>
+          <p>Edge-aware smoothing with classic and anisotropic filtering modes.</p>
+          <ul class="tags"><li>C</li><li>Structure tensor</li><li>OpenMP</li></ul>
+          <div class="project-links"><a href="https://github.com/mahan-mohammadi/Kuwahara-Filter">Source &amp; documentation ↗</a></div>
+        </div>
+      </article>
+
+      <article class="project" data-category="image">
+        <div class="visual"><canvas class="thumbnail" data-art="chroma" width="560" height="280" aria-hidden="true"></canvas><span class="visual-label">concept illustration</span></div>
+        <div class="project-body">
+          <p class="kind">Image processing</p>
+          <h3>Chromatic Aberration</h3>
+          <p>A parallel RGB channel displacement effect for binary PPM images.</p>
+          <ul class="tags"><li>C</li><li>RGB</li><li>OpenMP</li></ul>
+          <div class="project-links"><a href="https://github.com/mahan-mohammadi/chromatic_aberration">Source &amp; documentation ↗</a></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="experiment" class="section">
+    <div class="section-head">
+      <h2>Light as a wave</h2>
+      <p>A small browser-based optics experiment.</p>
+    </div>
+    <div class="lab">
+      <div class="lab-visual">
+        <canvas id="slit" width="800" height="320" role="img" aria-label="Double-slit interference intensity pattern"></canvas>
+        <p class="caption">Double-slit, far-field intensity model</p>
+      </div>
+      <div class="lab-controls">
+        <h3>Double-slit interference</h3>
+        <p>Adjust wavelength and slit spacing to see the fringe pattern change. This is a simplified analytical model, not the C renderer running in the browser.</p>
+        <label for="wavelength">Wavelength <output id="waveValue">550 nm</output></label>
+        <input id="wavelength" type="range" min="400" max="700" value="550">
+        <label for="spacing">Slit spacing <output id="spacingValue">80 µm</output></label>
+        <input id="spacing" type="range" min="30" max="180" value="80">
+        <p class="formula">I(θ) ∝ sinc²(πa sinθ / λ) cos²(πd sinθ / λ)</p>
+        <a class="text-link" href="https://github.com/mahan-mohammadi/wave_tracer">Explore the wave tracer ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="repositories" class="section">
+    <div class="section-head">
+      <h2>More repositories</h2>
+      <a class="text-link" href="https://github.com/mahan-mohammadi?tab=repositories">Full GitHub index ↗</a>
+    </div>
+    <p id="repoStatus" role="status">Load the public repository list directly from GitHub.</p>
+    <button id="loadRepos" class="btn">Load repositories</button>
+    <div id="repoGrid" class="repo-grid"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>Mahan Mohammadi</span>
+    <a href="#top">Back to top ↑</a>
+    <a href="https://github.com/mahan-mohammadi">GitHub ↗</a>
+  </div>
+</footer>
+</body>
+</html>

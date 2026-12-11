@@ -1,6 +1,6 @@
 # Mahan / Lab — GitHub Pages portfolio
 
-Static portfolio with seven curated projects, an analytical double-slit interactive demo, category filters, and an optional public GitHub repository browser. No frameworks, build step, API keys, or server required. The Invisible Cloth image and GIF are local assets. Other project card graphics are labeled conceptual illustrations, not claimed renderer outputs.
+Static portfolio, themed with Tokyo Night colors, with seven curated projects, an analytical double-slit interactive demo, category filters, and an optional public GitHub repository browser. No frameworks, build step, API keys, or server required. The Invisible Cloth image and GIF are local assets. Other project card graphics are labeled conceptual illustrations, not claimed renderer outputs.
 
 ## Preview locally
 
@@ -17,7 +17,7 @@ Create a public GitHub repository named `mahan-mohammadi.github.io`. Copy the **
 ## Edit
 
 - `index.html`: copy, featured projects, navigation and links.
-- `style.css`: responsive layout and colors.
+- `style.css`: responsive layout; Tokyo Night colors live in the `:root` variables at the top.
 - `main.js`: generated conceptual graphics, project filter, slit simulation, optional live repository list.
 - `assets/`: actual Invisible Cloth synthetic demonstration.
 
