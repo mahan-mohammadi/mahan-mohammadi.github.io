@@ -1,0 +1,60 @@
+{
+  "items": [
+    {
+      "name": "OpenGL_Rasterizer",
+      "description": "C++20 rendering with physically based materials, environment lighting, soft shadows and a suite of post-processing effects.",
+      "language": "C++20",
+      "topics": [
+        "rendering"
+      ]
+    },
+    {
+      "name": "wave_tracer",
+      "description": "A wave-optical renderer exploring interference, diffraction, spectral transport and thin-film effects.",
+      "language": "C",
+      "topics": [
+        "optics"
+      ]
+    },
+    {
+      "name": "chroma_key",
+      "description": "CPU-based chroma-key compositing with HSV masks, temporal smoothing and a captured clean background.",
+      "language": "C++20",
+      "topics": [
+        "image"
+      ]
+    },
+    {
+      "name": "Procedural-Terrain-Generator",
+      "description": "Noise-driven landscapes, material blending and CPU heightfield ray marching.",
+      "language": "C",
+      "topics": [
+        "rendering"
+      ]
+    },
+    {
+      "name": "mandelbulb",
+      "description": "CPU-based rendering of three-dimensional fractal structures with parallel computation.",
+      "language": "C",
+      "topics": [
+        "rendering"
+      ]
+    },
+    {
+      "name": "Kuwahara-Filter",
+      "description": "Edge-aware smoothing with classic and anisotropic filtering modes.",
+      "language": "C",
+      "topics": [
+        "image"
+      ]
+    },
+    {
+      "name": "chromatic_aberration",
+      "description": "A parallel RGB channel displacement effect for binary PPM images.",
+      "language": "C",
+      "topics": [
+        "image"
+      ]
+    }
+  ]
+}

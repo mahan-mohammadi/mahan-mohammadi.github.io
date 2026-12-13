@@ -135,46 +135,18 @@ q('#wavelength').addEventListener('input', slit);
 q('#spacing').addEventListener('input', slit);
 slit();
 
-/* ---------- Optional live repository list ---------- */
-const featured = new Set(['opengl_rasterizer', 'wave_tracer', 'chroma_key', 'procedural-terrain-generator', 'mandelbulb', 'kuwahara-filter', 'chromatic_aberration']);
-q('#loadRepos').addEventListener('click', async () => {
-  const btn = q('#loadRepos'), status = q('#repoStatus'), grid = q('#repoGrid');
-  btn.disabled = true; status.textContent = 'Loading public repositories…';
-  try {
-    let repos = [];
-    for (let page = 1; page <= 10; page++) {
-      const res = await fetch('https://api.github.com/users/mahan-mohammadi/repos?per_page=100&sort=updated&page=' + page);
-      if (!res.ok) throw Error('GitHub API unavailable');
-      const items = await res.json();
-      if (!Array.isArray(items)) throw Error('Unexpected response');
-      repos.push(...items);
-      if (items.length < 100) break;
-    }
-    repos = repos.filter(r => !featured.has(r.name.toLowerCase()) && !r.fork && r.name.toLowerCase() !== 'mahan-mohammadi.github.io');
-    grid.replaceChildren();
-    for (const r of repos) {
-      const card = document.createElement('article'); card.className = 'repo-card';
-      const a = document.createElement('a'); a.href = 'https://github.com/mahan-mohammadi/' + encodeURIComponent(r.name); a.textContent = r.name + ' ↗';
-      const p = document.createElement('p'); p.textContent = r.description || 'View source and documentation on GitHub.';
-      const small = document.createElement('small'); small.textContent = [r.language || 'Repository', `${r.stargazers_count} stars`].join(' · ');
-      card.append(a, p, small); grid.append(card);
-    }
-    status.textContent = `${repos.length} additional public, non-fork repositories.`;
-    btn.textContent = 'Refresh repositories';
-  } catch (e) {
-    status.textContent = 'Could not load repositories. Use the full GitHub index link above.';
-  } finally { btn.disabled = false; }
-});
-
 /* ---------- Lab: tabs (experiments start rendering when first opened) ---------- */
-const labInit = { film: initFilm, ca: initCA, noise: initNoise, fractal: initFractal, kuw: initKuw, rt: initRT };
+const labInit = { film: initFilm, ca: initCA, noise: initNoise, fractal: initFractal, kuw: initKuw, rt: initRT, ...window.extraLabInitializers };
 const tabs = [...document.querySelectorAll('[role="tab"]')];
 function showTab(tab) {
   tabs.forEach(t => {
     const on = t === tab;
     t.setAttribute('aria-selected', String(on));
     t.tabIndex = on ? 0 : -1;
-    q('#' + t.getAttribute('aria-controls')).hidden = !on;
+    const panel = q('#' + t.getAttribute('aria-controls'));
+    const wasHidden = panel.hidden;
+    panel.hidden = !on;
+    if (on && wasHidden) { panel.classList.add('lab-enter'); panel.addEventListener('animationend', () => panel.classList.remove('lab-enter'), { once: true }); }
   });
   const key = tab.id.replace('tab-', '');
   if (labInit[key]) { labInit[key](); delete labInit[key]; }
@@ -575,11 +547,13 @@ void main(){
     const k = { ArrowLeft: [-.1, 0], ArrowRight: [.1, 0], ArrowUp: [0, .06], ArrowDown: [0, -.06] }[e.key];
     if (!k) return; yaw += k[0]; pitch = Math.min(1.35, Math.max(.08, pitch + k[1])); e.preventDefault();
   });
+  let rtVisible = true;
+  if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { rtVisible = e.isIntersecting; }).observe(c);
   function loop(now) {
     requestAnimationFrame(loop);
-    if (q('#panel-rt').hidden || document.hidden) { prev = 0; frames = 0; t0 = now; return; }
+    if (q('#panel-rt').hidden || document.hidden || !rtVisible) { prev = 0; frames = 0; t0 = now; return; }
     const dt = prev ? now - prev : 0; prev = now;
-    if (q('#rtSpin').checked && !drag) yaw += dt * .0003;
+    if (q('#rtSpin').checked && !drag && !matchMedia('(prefers-reduced-motion: reduce)').matches) yaw += dt * .0003;
     gl.uniform2f(u.res, c.width, c.height); gl.uniform2f(u.cam, yaw, pitch);
     gl.uniform1f(u.rough, q('#rtRough').value / 100); gl.uniform1f(u.metal, q('#rtMetal').value / 100);
     gl.uniform1f(u.light, q('#rtLight').value * Math.PI / 180);
