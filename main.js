@@ -65,33 +65,26 @@ function field(canvas, mode) {
 }
 document.querySelectorAll('canvas[data-art]').forEach(c => field(c, c.dataset.art));
 
-/* ---------- Hero: live two-source interference ---------- */
+/* Live interference surface: orthographic projection of a damped two-source field. */
 (function hero() {
-  const c = q('#heroCanvas'), ctx = c.getContext('2d'), w = c.width, h = c.height, im = ctx.createImageData(w, h);
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let t = 0, px = 0, visible = true, last = 0;
-  function frame() {
-    const sep = .17 + px * .09, k = 62;
-    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-      const u = (x - w / 2) / w, v = (y - h / 2) / w;
-      const d1 = Math.hypot(u + sep, v), d2 = Math.hypot(u - sep, v);
-      const s = Math.cos(k * d1 - t) / (1 + 3.2 * d1) + Math.cos(k * d2 - t) / (1 + 3.2 * d2);
-      const f = .5 + .5 * s * 1.15, col = ramp(f * f * 1.1, COOL), p = 4 * (y * w + x);
-      im.data[p] = col[0]; im.data[p + 1] = col[1]; im.data[p + 2] = col[2]; im.data[p + 3] = 255;
-    }
-    ctx.putImageData(im, 0, 0);
+  const c=q('#heroCanvas'), g=c.getContext('2d'), btn=q('#heroPause'), W=c.width,H=c.height;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');let paused=reduced.matches,visible=true,phase=.5,last=0,raf=0;
+  function sync(){btn.innerHTML=paused?'Play <span aria-hidden="true">▷</span>':'Pause <span aria-hidden="true">Ⅱ</span>';btn.setAttribute('aria-pressed',String(paused));btn.setAttribute('aria-label',(paused?'Play':'Pause')+' wave animation');}
+  function height(x,y){const a=Math.hypot(x-1.35,y),b=Math.hypot(x+1.35,y);return .55*(Math.sin(5.2*a-phase)/Math.sqrt(a+.5)+Math.sin(5.2*b-phase)/Math.sqrt(b+.5));}
+  const project=(x,y,z)=>[W*.5+(x-y)*65,H*.52+(x+y)*26-z*75];
+  function draw(){
+    g.fillStyle='#191b1a';g.fillRect(0,0,W,H);
+    // Frame and sparse coordinate rules, drawn below the surface.
+    g.lineWidth=1;g.strokeStyle='#495048';g.beginPath();for(let x=-3.6;x<=3.61;x+=1.2){let a=project(x,-3.6,-1.05),b=project(x,3.6,-1.05);g.moveTo(...a);g.lineTo(...b);let d=project(-3.6,x,-1.05),e=project(3.6,x,-1.05);g.moveTo(...d);g.lineTo(...e);}g.stroke();
+    const n=72,steps=110,range=3.6;
+    // Back-to-front filled strips hide occluded segments, providing a real surface silhouette.
+    for(let i=0;i<n;i++){let y=-range+2*range*i/n,Y=-range+2*range*(i+1)/n;g.beginPath();for(let j=0;j<=steps;j++){let x=-range+2*range*j/steps;let p=project(x,y,height(x,y));if(!j)g.moveTo(...p);else g.lineTo(...p);}for(let j=steps;j>=0;j--){let x=-range+2*range*j/steps;g.lineTo(...project(x,Y,height(x,Y)));}g.closePath();g.fillStyle='#202420';g.fill();g.beginPath();for(let j=0;j<=steps;j++){let x=-range+2*range*j/steps,p=project(x,Y,height(x,Y));if(!j)g.moveTo(...p);else g.lineTo(...p);}g.strokeStyle=i===Math.floor(n/2)?'#e59b72':`rgba(225,229,212,${.52+.32*i/n})`;g.lineWidth=i===Math.floor(n/2)?2.6:1.6;g.stroke();}
+    g.fillStyle='#a5afa1';g.font='17px monospace';for(const [x,y,t] of [[-3.6,3.6,'Y'],[3.6,-3.6,'X']]){let p=project(x,y,-1.05);g.fillText(t,p[0]+5,p[1]+24);}g.fillStyle='#e59b72';for(const x of [-1.35,1.35]){const p=project(x,0,height(x,0));g.beginPath();g.arc(...p,4,0,Math.PI*2);g.fill();}
   }
-  function loop(now) {
-    if (visible && now - last > 33) { t += .09; last = now; frame(); }
-    requestAnimationFrame(loop);
-  }
-  c.parentElement.addEventListener('pointermove', e => {
-    const r = c.getBoundingClientRect(); px = (e.clientX - r.left) / r.width - .5;
-    if (reduce) frame();
-  });
-  new IntersectionObserver(e => { visible = e[0].isIntersecting; }).observe(c);
-  frame();
-  if (!reduce) requestAnimationFrame(loop);
+  function loop(now){raf=0;if(!visible||paused||document.hidden){last=0;return;}if(!last||now-last>=45){phase+=(last?Math.min(now-last,100):45)*.00075;last=now;draw();}raf=requestAnimationFrame(loop);}
+  function update(){if(!raf&&!paused&&visible&&!document.hidden)raf=requestAnimationFrame(loop);}
+  btn.addEventListener('click',()=>{paused=!paused;sync();update();});reduced.addEventListener?.('change',e=>{if(e.matches){paused=true;sync();}});document.addEventListener('visibilitychange',update);
+  new IntersectionObserver(([e])=>{visible=e.isIntersecting;update();}).observe(c);sync();draw();update();
 })();
 
 /* ---------- Project filters ---------- */
@@ -149,12 +142,13 @@ function showTab(tab) {
     if (on && wasHidden) { panel.classList.add('lab-enter'); panel.addEventListener('animationend', () => panel.classList.remove('lab-enter'), { once: true }); }
   });
   const key = tab.id.replace('tab-', '');
+  q('#activeExperiment').textContent = String(tabs.indexOf(tab)+1).padStart(2,'0') + ' / ' + tab.textContent.trim().replace(/^\d+\s*/, '');
   if (labInit[key]) { labInit[key](); delete labInit[key]; }
 }
 tabs.forEach((t, i) => {
   t.addEventListener('click', () => showTab(t));
   t.addEventListener('keydown', e => {
-    const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    const d = ['ArrowRight','ArrowDown'].includes(e.key) ? 1 : ['ArrowLeft','ArrowUp'].includes(e.key) ? -1 : 0;
     if (!d) return;
     const n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); showTab(n); e.preventDefault();
   });
