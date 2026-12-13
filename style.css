@@ -213,7 +213,7 @@ footer { border-top: 1px solid var(--line); padding: 32px 0 44px; }
 .lab-controls .check + .check { margin-top: 8px; }
 .lab-controls .check:first-of-type { margin-top: 18px; }
 
-/* Motion system — restrained, one-shot clip reveals and local spring agents. */
+/* Portfolio theme and controls. */
 :root { --scroll-progress: 0; --bg: #141622; --bg-deep: #10121c; --surface: #1b1e2d; --surface-2: #252a3d; --line: #2a3044; --radius: 13px; }
 body { background: radial-gradient(ellipse at 75% 0%, #23233d 0, transparent 38rem), var(--bg); }
 .scroll-meter { position: absolute; inset: auto 0 0; height: 2px; background: linear-gradient(90deg,var(--blue),var(--purple),var(--cyan)); transform: scaleX(var(--scroll-progress)); transform-origin: left center; pointer-events: none; }
@@ -230,12 +230,6 @@ h1 em { font-style: normal; color: var(--cyan); }
 .index-strip strong { font-weight: 500; font-size: 15px; }
 .section-head .eyebrow { margin-bottom: 10px; }
 .section-head h2 { font-size: clamp(32px,4.6vw,51px); }
-.reveal-ready { clip-path: inset(0 0 100% 0); opacity: 0; transition: clip-path .75s cubic-bezier(.22,1,.36,1), opacity .42s ease, border-color .2s; transition-delay: var(--reveal-delay,0ms); }
-.reveal-ready.revealed, .reveal-ready:focus-within { clip-path: inset(0 0 0 0); opacity: 1; }
-.project.revealed, .repo-card.revealed { transition: clip-path .7s cubic-bezier(.22,1,.36,1), opacity .4s, border-color .2s, box-shadow .22s; }
-.project, .repo-card, .hero-art, .index-strip > div { position: relative; transform: perspective(1100px) translateY(var(--lift,0px)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)); }
-.project::after, .repo-card::after, .hero-art::after { content: ''; pointer-events: none; position: absolute; inset: 0; opacity: 0; background: radial-gradient(260px circle at var(--mx,50%) var(--my,50%), #7aa2f711, transparent 75%); transition: opacity .25s; border-radius: inherit; }
-.project:hover::after, .repo-card:hover::after, .hero-art:hover::after { opacity: 1; }
 .project:hover, .repo-card:hover { box-shadow: 0 16px 42px -25px #070914; }
 .visual img, .visual canvas { transition: transform .65s cubic-bezier(.2,.8,.2,1); }
 .project:hover .visual img, .project:hover .visual canvas { transform: scale(1.035); }
@@ -246,7 +240,7 @@ h1 em { font-style: normal; color: var(--cyan); }
 .tab-index { color: var(--muted); font: 10px var(--mono); }
 .tabs button[aria-selected="true"] .tab-index { color: var(--cyan); }
 .lab.lab-enter:not([hidden]) { animation: lab-in .38s cubic-bezier(.22,1,.36,1) both; }
-@keyframes lab-in { from { opacity: .25; clip-path: inset(0 0 12% 0); } to { opacity: 1; clip-path: inset(0); } }
+@keyframes lab-in { from { opacity: .65; } to { opacity: 1; } }
 .lab-stage { position: relative; }
 .lab-stage canvas { cursor: crosshair; touch-action: none; aspect-ratio: 12 / 7; }
 .stage-label { position: absolute; top: 10px; right: 12px; font: 10px var(--mono); color: #a9b1d6; padding: 5px 8px; background: #11131ed9; border: 1px solid #ffffff18; pointer-events: none; }
@@ -263,14 +257,26 @@ h1 em { font-style: normal; color: var(--cyan); }
 select:focus-visible, canvas[tabindex]:focus-visible { outline: 2px solid var(--cyan); outline-offset: -2px; }
 @media (max-width: 900px) { .hero { min-height: 0; padding: 60px 0; } .repo-tools { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 620px) { .index-strip { grid-template-columns: 1fr; margin-bottom: 44px; } .index-strip > div { padding: 13px 18px; } .repo-tools { grid-template-columns: 1fr; } .tabs { gap: 5px; padding: 8px; } .tabs button { padding: 8px; } .hero-art::before { font-size: 9px; } }
-@media (prefers-reduced-motion: reduce) { .reveal-ready { clip-path: none !important; opacity: 1 !important; } .lab.lab-enter:not([hidden]) { animation: none; } .project,.repo-card,.hero-art,.index-strip > div,.visual img,.visual canvas { transform: none !important; } }
 
-.reveal-ready.reveal-complete { clip-path: none; }
-/* Keep the observed geometry intact until the reveal begins; a fully clipped
-   target can otherwise report zero intersection area in Chromium. */
-.reveal-ready { clip-path: none; opacity: 0; }
-.reveal-ready.revealed { opacity: 1; animation: section-reveal .72s cubic-bezier(.22,1,.36,1) var(--reveal-delay,0ms) both; }
-@keyframes section-reveal { from { clip-path: inset(0 0 100% 0); opacity: 0; } to { clip-path: inset(0); opacity: 1; } }
-.reveal-ready:focus-within { opacity: 1; clip-path: none; animation: none; }
-@media (prefers-reduced-motion: reduce) { .reveal-ready.revealed { animation: none; } }
-.reveal-ready.revealed.reveal-complete { animation: none; clip-path: none; }
+
+/* Continuous camera flight. The chapter shells keep document geometry stable;
+   only the inner planes are projected. No clipping, hiding or scroll hijacking. */
+body { overflow-x: clip; }
+.flight-chapter { position: relative; }
+.flight-plane { position: relative; }
+.flight-enabled .flight-plane { transform: perspective(1450px) translate3d(var(--flight-x,0px),var(--flight-y,0px),var(--flight-z,0px)) rotateX(var(--flight-pitch,0deg)) rotateY(var(--flight-yaw,0deg)); transform-origin: 50% var(--flight-origin,50%); }
+.flight-enabled .flight-plane:not([data-moving]), .flight-plane:focus-within { transform: none !important; }
+.flight-corridor { display: none; }
+.flight-enabled .flight-corridor { display: grid; position: relative; isolation: isolate; height: clamp(240px, 48vh, 470px); align-items: center; justify-items: center; overflow: hidden; margin: -4px 0 12px; background: radial-gradient(ellipse at 50% 50%, #1c233a, #141622 65%); }
+.flight-corridor canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+.flight-caption { display: grid; justify-items: center; gap: 7px; padding: 18px 30px; text-align: center; background: radial-gradient(ellipse, #141622f5 20%, #141622d9 48%, #14162200 76%); }
+.flight-caption > span, .flight-caption > small, .flight-distance { font: 10px/1.5 var(--mono); letter-spacing: .15em; color: var(--muted); }
+.flight-caption > strong { font-size: clamp(24px, 3.2vw, 42px); letter-spacing: -.045em; line-height: 1.15; font-weight: 500; color: var(--ink); }
+.flight-caption > small { color: var(--cyan); font-size: 9px; }
+.flight-distance { position: absolute; bottom: 14px; right: 15px; font-variant-numeric: tabular-nums; }
+.flight-toggle { align-self: center; border: 1px solid var(--line-strong); border-radius: 6px; background: transparent; color: var(--ink-soft); padding: 4px 8px; font: 10px var(--mono); white-space: nowrap; }
+.flight-toggle span { color: var(--cyan); }
+.flight-toggle[aria-pressed="false"] span { color: var(--muted); }
+.flight-toggle[hidden] { display: none; }
+@media (max-width: 760px), (prefers-reduced-motion: reduce) { .flight-corridor, .flight-enabled .flight-corridor, .flight-toggle { display: none; } .flight-enabled .flight-plane { transform: none !important; } }
+@media (prefers-reduced-motion: reduce) { .lab.lab-enter:not([hidden]) { animation: none; } .visual img,.visual canvas { transform: none !important; } }

@@ -9,10 +9,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 <script src="labs.js?v=5" defer></script>
 <script src="main.js?v=5" defer></script>
-<script src="experience.js?v=5" defer></script>
+<script src="experience.js?v=6" defer></script>
+<script src="flight.js?v=6" defer></script>
 </head>
 <body>
 <a class="skip" href="#projects">Skip to projects</a>
@@ -25,11 +26,13 @@
       <a href="#experiment">Lab</a>
       <a href="#repositories">Repositories</a>
       <a href="https://github.com/mahan-mohammadi">GitHub ↗</a>
+      <button id="flightToggle" class="flight-toggle" type="button" aria-pressed="true" hidden>3D motion <span aria-hidden="true">on</span></button>
     </div>
   </nav>
 </header>
 
 <main id="top" class="wrap">
+  <div class="flight-chapter" data-chapter="0"><div class="flight-plane">
   <section class="hero">
     <div>
       <p class="eyebrow"><span class="signal"></span> INDEPENDENT GRAPHICS LAB / 01</p>
@@ -50,6 +53,13 @@
   </section>
 
   <div class="index-strip"><div><span>01 / SOURCE</span><strong>7 featured projects</strong></div><div><span>02 / SIMULATION</span><strong>19 interactive experiments</strong></div><div><span>03 / ARCHIVE</span><strong>Public GitHub catalog</strong></div></div>
+  </div></div>
+  <div class="flight-corridor" data-flight="1" aria-hidden="true">
+    <canvas></canvas>
+    <div class="flight-caption"><span>01 / NEXT CHAPTER</span><strong>Selected work</strong><small>SOURCE / RENDERING</small></div>
+    <span class="flight-distance">Z / <span>000</span></span>
+  </div>
+  <div class="flight-chapter" data-chapter="1"><div class="flight-plane">
   <section id="projects" class="section">
     <div class="section-head">
       <div><p class="eyebrow">01 / THE WORK</p><h2>Selected projects</h2></div>
@@ -142,6 +152,13 @@
     </div>
   </section>
 
+  </div></div>
+  <div class="flight-corridor" data-flight="2" aria-hidden="true">
+    <canvas></canvas>
+    <div class="flight-caption"><span>02 / NEXT CHAPTER</span><strong>Interactive laboratory</strong><small>SIMULATION / COMPUTATION</small></div>
+    <span class="flight-distance">Z / <span>000</span></span>
+  </div>
+  <div class="flight-chapter" data-chapter="2"><div class="flight-plane">
   <section id="experiment" class="section">
     <div class="section-head">
       <div><p class="eyebrow">02 / INTERACTIVE RESEARCH</p><h2>Experiment lab</h2></div>
@@ -396,6 +413,13 @@
     </div>
   </section>
 
+  </div></div>
+  <div class="flight-corridor" data-flight="3" aria-hidden="true">
+    <canvas></canvas>
+    <div class="flight-caption"><span>03 / NEXT CHAPTER</span><strong>Open source archive</strong><small>LIBRARIES / TOOLS</small></div>
+    <span class="flight-distance">Z / <span>000</span></span>
+  </div>
+  <div class="flight-chapter" data-chapter="3"><div class="flight-plane">
   <section id="repositories" class="section">
     <div class="section-head">
       <div><p class="eyebrow">03 / OPEN SOURCE INDEX</p><h2>Libraries &amp; repositories</h2></div>
@@ -406,6 +430,7 @@
     <noscript><p>JavaScript is required for live simulations and the repository catalog. The selected projects above are available without it.</p></noscript>
     <div id="repoGrid" class="repo-grid"></div>
   </section>
+  </div></div>
 </main>
 
 <footer>

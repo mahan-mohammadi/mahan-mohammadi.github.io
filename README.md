@@ -29,12 +29,17 @@ The site also has a Refresh catalog button. No tokens or private repositories ar
 ## Files
 
 - `index.html`: navigation, projects, 19 tab panels, repository controls.
-- `style.css`: responsive layout, clip-path reveals, visual styling.
+- `style.css`: responsive layout, 3D chapter planes, visual styling.
 - `main.js`: original demos and tab controller.
 - `labs.js`: 12 new simulations; lazy initialization and visibility-aware updates.
-- `experience.js`: scroll progress, reveal observers, spring motion agents and catalog.
+- `experience.js`: scroll progress, navigation and catalog.
+- `flight.js`: native-scroll 3D chapter camera, procedural perspective corridors, motion preference toggle.
 - `repositories.json`: offline repository snapshot.
 - `scripts/update_repositories.py`: optional snapshot updater.
 - `assets/`: existing demo media.
 
 Reduced-motion preferences disable decorative motion and start the new simulations paused. Real-time WebGL depends on browser GPU support. Use your own project screenshots to replace conceptual thumbnails as they become available.
+
+## 3D page flight
+
+On desktop, scrolling controls the camera continuously in both directions. Each chapter moves in depth as it enters and exits, then returns to an untransformed reading plane. Three procedural 3D corridors use perspective projection of world-space geometry, with scroll-driven camera position. No animation library, scroll interception, or timed content reveal. Small screens and reduced-motion users retain the ordinary layout. Use the header motion toggle to disable the effect; the preference is stored locally.

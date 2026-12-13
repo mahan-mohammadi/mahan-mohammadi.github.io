@@ -1,365 +1,60 @@
 {
   "items": [
     {
-      "name": "AiAgent",
-      "description": null,
-      "language": "Python",
-      "topics": [],
-      "stargazers_count": 1,
-      "pushed_at": "2026-11-05T19:53:10Z",
-      "archived": false
-    },
-    {
-      "name": "bigInt-cpp",
-      "description": "big int in c++",
-      "language": "C++",
-      "topics": [],
-      "stargazers_count": 0,
-      "pushed_at": "2025-04-17T14:31:19Z",
-      "archived": false
-    },
-    {
-      "name": "c-exam",
-      "description": "exercising for my c exam",
-      "language": "C",
-      "topics": [],
-      "stargazers_count": 0,
-      "pushed_at": "2025-01-14T06:55:46Z",
-      "archived": false
-    },
-    {
-      "name": "Chess_engine",
-      "description": null,
-      "language": "C++",
-      "topics": [],
-      "stargazers_count": 0,
-      "pushed_at": "2026-11-07T15:33:14Z",
-      "archived": false
-    },
-    {
-      "name": "chromatic_aberration",
-      "description": "A simple, multithreaded implementation of the Chromatic Aberration effect in C using OpenMP.",
-      "language": "C",
-      "topics": [
-        "c",
-        "computer-graphics",
-        "computer-vision",
-        "post-processing"
-      ],
-      "stargazers_count": 0,
-      "pushed_at": "2026-11-14T04:00:37Z",
-      "archived": false
-    },
-    {
-      "name": "chroma_key",
-      "description": "Real-time CPU-based invisibility cloak using C++20, FFmpeg, HSV chroma keying, and OpenMP — without OpenCV or GPU acceleration.",
-      "language": "C++",
-      "topics": [
-        "computer-vision",
-        "cpp",
-        "cpp20",
-        "ffmpeg",
-        "image-processing"
-      ],
-      "stargazers_count": 0,
-      "pushed_at": "2026-12-11T08:39:27Z",
-      "archived": false
-    },
-    {
-      "name": "cpp-basics",
-      "description": "cpp basic projects",
-      "language": "C++",
-      "topics": [],
-      "stargazers_count": 0,
-      "pushed_at": "2025-03-07T06:31:31Z",
-      "archived": false
-    },
-    {
-      "name": "cpp-project1",
-      "description": "Resource management",
-      "language": "C++",
-      "topics": [],
-      "stargazers_count": 0,
-      "pushed_at": "2025-05-18T07:41:50Z",
-      "archived": false
-    },
-    {
-      "name": "DataStructure",
-      "description": "Data Structure and Alghorithm problem solutions",
-      "language": "C++",
-      "topics": [],
-      "stargazers_count": 0,
-      "pushed_at": "2025-12-13T15:36:46Z",
-      "archived": false
-    },
-    {
-      "name": "date",
-      "description": null,
-      "language": "C++",
-      "topics": [],
-      "stargazers_count": 0,
-      "pushed_at": "2025-05-26T11:09:58Z",
-      "archived": false
-    },
-    {
-      "name": "Flow-based-Difference-of-Gaussians",
-      "description": null,
-      "language": "C",
-      "topics": [],
-      "stargazers_count": 0,
-      "pushed_at": "2026-11-13T15:22:35Z",
-      "archived": false
-    },
-    {
-      "name": "GameOfLife",
-      "description": "simple conway's game of life implmentation",
-      "language": "C++",
-      "topics": [],
-      "stargazers_count": 0,
-      "pushed_at": "2026-02-18T08:59:44Z",
-      "archived": false
-    },
-    {
-      "name": "github_stats",
-      "description": null,
-      "language": "Python",
-      "topics": [],
-      "stargazers_count": 0,
-      "pushed_at": "2026-11-16T06:11:47Z",
-      "archived": true
-    },
-    {
-      "name": "graphics",
-      "description": "a CPU based raytracer based on raytracing in one weekend book",
-      "language": "C++",
-      "topics": [],
-      "stargazers_count": 0,
-      "pushed_at": "2026-08-18T08:02:15Z",
-      "archived": false
-    },
-    {
-      "name": "hyprdots",
-      "description": null,
-      "language": "CSS",
-      "topics": [],
-      "stargazers_count": 0,
-      "pushed_at": "2025-10-13T18:48:23Z",
-      "archived": false
-    },
-    {
-      "name": "java-basics",
-      "description": "java basics projects",
-      "language": "Java",
-      "topics": [],
-      "stargazers_count": 0,
-      "pushed_at": "2025-02-11T21:02:21Z",
-      "archived": false
-    },
-    {
-      "name": "Kuwahara-Filter",
-      "description": "A multi threaded C implementation of anitsotropic Kuwahara filter",
-      "language": "C",
-      "topics": [],
-      "stargazers_count": 0,
-      "pushed_at": "2026-11-12T18:44:10Z",
-      "archived": false
-    },
-    {
-      "name": "mandelbulb",
-      "description": "A real-time-inspired, CPU-based fractal renderer written in C using OpenMP.",
-      "language": "C",
-      "topics": [
-        "c",
-        "computer-graphics",
-        "mandelbrot",
-        "mandelbulb",
-        "mathematics"
-      ],
-      "stargazers_count": 0,
-      "pushed_at": "2026-11-21T19:38:38Z",
-      "archived": false
-    },
-    {
-      "name": "msh",
-      "description": "minimal system shell for linux operating system",
-      "language": "C",
-      "topics": [],
-      "stargazers_count": 0,
-      "pushed_at": "2026-08-18T08:05:38Z",
-      "archived": false
-    },
-    {
-      "name": "multithreaded-average",
-      "description": null,
-      "language": "C++",
-      "topics": [],
-      "stargazers_count": 0,
-      "pushed_at": "2026-11-02T18:09:26Z",
-      "archived": false
-    },
-    {
-      "name": "multithreaded-raytracer",
-      "description": null,
-      "language": "C",
-      "topics": [],
-      "stargazers_count": 0,
-      "pushed_at": "2026-11-15T05:47:52Z",
-      "archived": false
-    },
-    {
-      "name": "mydots",
-      "description": null,
-      "language": "Shell",
-      "topics": [],
-      "stargazers_count": 0,
-      "pushed_at": "2026-09-12T13:13:06Z",
-      "archived": false
-    },
-    {
-      "name": "NeuralNetworkFromScratch",
-      "description": "not a good one though",
-      "language": "Jupyter Notebook",
-      "topics": [],
-      "stargazers_count": 0,
-      "pushed_at": "2026-08-11T09:28:50Z",
-      "archived": false
-    },
-    {
-      "name": "niri-gpu-engine-py",
-      "description": null,
-      "language": "Python",
-      "topics": [],
-      "stargazers_count": 0,
-      "pushed_at": "2026-11-02T20:57:04Z",
-      "archived": false
-    },
-    {
       "name": "OpenGL_Rasterizer",
-      "description": "C++20 real-time OpenGL rendering engine featuring PBR, Toon shading, HDRI, SSAO, FXAA, multiscale bloom, PCSS and procedural cinematic environments.",
-      "language": "C++",
+      "description": "C++20 rendering with physically based materials, environment lighting, soft shadows and a suite of post-processing effects.",
+      "language": "C++20",
       "topics": [
-        "computer-graphics",
-        "cpp",
-        "cpp20",
-        "graphics",
-        "graphics-programming",
-        "opengl",
-        "rasterization"
-      ],
-      "stargazers_count": 0,
-      "pushed_at": "2026-12-06T05:10:48Z",
-      "archived": false
-    },
-    {
-      "name": "Particle-Sim",
-      "description": "Particle Simulation using pygame",
-      "language": "Python",
-      "topics": [],
-      "stargazers_count": 0,
-      "pushed_at": "2026-08-31T16:20:14Z",
-      "archived": false
-    },
-    {
-      "name": "pdf_utils",
-      "description": null,
-      "language": "C",
-      "topics": [],
-      "stargazers_count": 0,
-      "pushed_at": "2026-11-21T12:15:52Z",
-      "archived": false
-    },
-    {
-      "name": "Procedural-Terrain-Generator",
-      "description": "A procedural terrain generator written in C using Perlin noise, Fractal Brownian Motion (fBm), domain warping, and OpenMP.",
-      "language": "C",
-      "topics": [
-        "c",
-        "graphics"
-      ],
-      "stargazers_count": 1,
-      "pushed_at": "2026-11-21T11:35:48Z",
-      "archived": false
-    },
-    {
-      "name": "project",
-      "description": null,
-      "language": "C++",
-      "topics": [],
-      "stargazers_count": 0,
-      "pushed_at": "2025-09-09T14:14:32Z",
-      "archived": false
-    },
-    {
-      "name": "project3-server",
-      "description": null,
-      "language": "C++",
-      "topics": [],
-      "stargazers_count": 0,
-      "pushed_at": "2025-06-14T14:35:16Z",
-      "archived": false
-    },
-    {
-      "name": "pytorchMNIST",
-      "description": "Neural Network for MNIST dataset with pytorch",
-      "language": "Jupyter Notebook",
-      "topics": [],
-      "stargazers_count": 0,
-      "pushed_at": "2026-08-18T07:28:22Z",
-      "archived": false
-    },
-    {
-      "name": "RNNFromScratch",
-      "description": null,
-      "language": "Jupyter Notebook",
-      "topics": [],
-      "stargazers_count": 0,
-      "pushed_at": "2026-08-13T07:08:48Z",
-      "archived": false
-    },
-    {
-      "name": "Simple-MandelbrotSet_Renderer",
-      "description": null,
-      "language": "C",
-      "topics": [],
-      "stargazers_count": 1,
-      "pushed_at": "2026-11-12T19:24:46Z",
-      "archived": false
-    },
-    {
-      "name": "SnappFoodSentimentAnalysis",
-      "description": null,
-      "language": "Jupyter Notebook",
-      "topics": [],
-      "stargazers_count": 0,
-      "pushed_at": "2026-08-26T13:01:55Z",
-      "archived": false
-    },
-    {
-      "name": "texture-generator",
-      "description": null,
-      "language": "C",
-      "topics": [],
-      "stargazers_count": 1,
-      "pushed_at": "2026-11-15T19:52:44Z",
-      "archived": false
+        "rendering"
+      ]
     },
     {
       "name": "wave_tracer",
-      "description": null,
+      "description": "A wave-optical renderer exploring interference, diffraction, spectral transport and thin-film effects.",
       "language": "C",
-      "topics": [],
-      "stargazers_count": 0,
-      "pushed_at": "2026-12-03T06:45:57Z",
-      "archived": false
+      "topics": [
+        "optics"
+      ]
     },
     {
-      "name": "Zero_To_Hero",
-      "description": null,
-      "language": "Jupyter Notebook",
-      "topics": [],
-      "stargazers_count": 0,
-      "pushed_at": "2026-08-19T07:44:52Z",
-      "archived": false
+      "name": "chroma_key",
+      "description": "CPU-based chroma-key compositing with HSV masks, temporal smoothing and a captured clean background.",
+      "language": "C++20",
+      "topics": [
+        "image"
+      ]
+    },
+    {
+      "name": "Procedural-Terrain-Generator",
+      "description": "Noise-driven landscapes, material blending and CPU heightfield ray marching.",
+      "language": "C",
+      "topics": [
+        "rendering"
+      ]
+    },
+    {
+      "name": "mandelbulb",
+      "description": "CPU-based rendering of three-dimensional fractal structures with parallel computation.",
+      "language": "C",
+      "topics": [
+        "rendering"
+      ]
+    },
+    {
+      "name": "Kuwahara-Filter",
+      "description": "Edge-aware smoothing with classic and anisotropic filtering modes.",
+      "language": "C",
+      "topics": [
+        "image"
+      ]
+    },
+    {
+      "name": "chromatic_aberration",
+      "description": "A parallel RGB channel displacement effect for binary PPM images.",
+      "language": "C",
+      "topics": [
+        "image"
+      ]
     }
   ]
 }
