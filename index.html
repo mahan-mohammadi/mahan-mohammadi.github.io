@@ -10,10 +10,11 @@
 
 
 
-<link href="style.css?v=7" rel="stylesheet"/>
-<script defer="" src="labs.js?v=7"></script>
-<script defer="" src="main.js?v=7"></script>
-<script defer="" src="experience.js?v=7"></script>
+<link href="style.css?v=8" rel="stylesheet"/>
+<script defer="" src="palette.js?v=8"></script>
+<script defer="" src="labs.js?v=8"></script>
+<script defer="" src="main.js?v=8"></script>
+<script defer="" src="experience.js?v=8"></script>
 
 </head>
 <body>
@@ -310,14 +311,14 @@
 <div class="btn-row"><button class="btn small" id="orbit-action">Add orbit</button><button class="btn small" id="orbit-reset">Reset</button><button aria-pressed="false" class="btn small" id="orbit-pause">Pause</button></div><p class="readout" id="orbit-info"></p>
 </div>
 </div><div aria-labelledby="tab-ripple" class="lab extra-lab" data-lab="ripple" hidden="" id="panel-ripple" role="tabpanel">
-<div class="lab-visual"><div class="lab-stage"><canvas aria-label="Wave propagation interactive simulation; use the controls or press Enter to trigger the primary action" height="420" id="sim-ripple" role="img" tabindex="0" width="720"></canvas><span class="stage-label">SIM / 13</span></div><p class="caption">Discrete 2D wave equation · fixed boundaries</p></div>
+<div class="lab-visual"><div class="lab-stage"><canvas aria-label="Wave propagation interactive simulation; use the controls or press Enter to trigger the primary action" height="420" id="sim-ripple" role="img" tabindex="0" width="720"></canvas><span class="stage-label">SIM / 13</span></div><p class="caption">Discrete 2D wave equation · fixed boundaries · copper (+), slate (−)</p></div>
 <div class="lab-controls"><p class="eyebrow">EXPERIMENT 13</p><h3>Wave propagation</h3><p>Tap the surface to launch wavefronts. Interference, boundaries and damping emerge from a finite-difference wave model.</p>
 <label for="ripple-a">Speed <output id="ripple-av">5</output></label><input id="ripple-a" max="10" min="1" type="range" value="5"/>
 <label for="ripple-b">Damping <output id="ripple-bv">3</output></label><input id="ripple-b" max="10" min="0" type="range" value="3"/>
 <div class="btn-row"><button class="btn small" id="ripple-action">Pulse</button><button class="btn small" id="ripple-reset">Reset</button><button aria-pressed="false" class="btn small" id="ripple-pause">Pause</button></div><p class="readout" id="ripple-info"></p>
 </div>
 </div><div aria-labelledby="tab-reaction" class="lab extra-lab" data-lab="reaction" hidden="" id="panel-reaction" role="tabpanel">
-<div class="lab-visual"><div class="lab-stage"><canvas aria-label="Reaction diffusion interactive simulation; use the controls or press Enter to trigger the primary action" height="420" id="sim-reaction" role="img" tabindex="0" width="720"></canvas><span class="stage-label">SIM / 14</span></div><p class="caption">Gray–Scott model · two chemical fields</p></div>
+<div class="lab-visual"><div class="lab-stage"><canvas aria-label="Reaction diffusion interactive simulation; use the controls or press Enter to trigger the primary action" height="420" id="sim-reaction" role="img" tabindex="0" width="720"></canvas><span class="stage-label">SIM / 14</span></div><p class="caption">Gray–Scott model · chemical B: dark (low) to paper (high)</p></div>
 <div class="lab-controls"><p class="eyebrow">EXPERIMENT 14</p><h3>Reaction diffusion</h3><p>Seed a Gray–Scott chemical model and watch spots, stripes and labyrinths emerge. Tap to add chemical B.</p>
 <label for="reaction-a">Feed ×1000 <output id="reaction-av">36</output></label><input id="reaction-a" max="80" min="10" type="range" value="36"/>
 <label for="reaction-b">Kill ×1000 <output id="reaction-bv">61</output></label><input id="reaction-b" max="75" min="35" type="range" value="61"/>
@@ -345,7 +346,7 @@
 <div class="btn-row"><button class="btn small" id="voronoi-action">Add site</button><button class="btn small" id="voronoi-reset">Reset</button><button aria-pressed="false" class="btn small" id="voronoi-pause">Pause</button></div><p class="readout" id="voronoi-info"></p>
 </div>
 </div><div aria-labelledby="tab-lens" class="lab extra-lab" data-lab="lens" hidden="" id="panel-lens" role="tabpanel">
-<div class="lab-visual"><div class="lab-stage"><canvas aria-label="Ray optics interactive simulation; use the controls or press Enter to trigger the primary action" height="420" id="sim-lens" role="img" tabindex="0" width="720"></canvas><span class="stage-label">SIM / 18</span></div><p class="caption">Paraxial ray model · thin-lens approximation</p></div>
+<div class="lab-visual"><div class="lab-stage"><canvas aria-label="Ray optics interactive simulation; use the controls or press Enter to trigger the primary action" height="420" id="sim-lens" role="img" tabindex="0" width="720"></canvas><span class="stage-label">SIM / 18</span></div><p class="caption">Thin-lens approximation · paper: incident rays / copper: transmitted rays</p></div>
 <div class="lab-controls"><p class="eyebrow">EXPERIMENT 18</p><h3>Ray optics</h3><p>Drag the lens center and adjust focal length. Parallel rays converge or diverge through an ideal thin lens.</p>
 <label for="lens-a">Focal length <output id="lens-av">150</output></label><input id="lens-a" max="250" min="-250" type="range" value="150"/>
 <label for="lens-b">Ray count <output id="lens-bv">15</output></label><input id="lens-b" max="31" min="3" type="range" value="15"/>

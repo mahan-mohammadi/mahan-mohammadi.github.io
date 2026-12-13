@@ -1,21 +1,14 @@
 'use strict';
 const q = s => document.querySelector(s);
 
-/* ---------- Tokyo Night colour helpers ---------- */
-const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
-const T = {
-  deep: hex('#16161e'), bg: hex('#1a1b26'), mid: hex('#3d59a1'), blue: hex('#7aa2f7'),
-  cyan: hex('#7dcfff'), purple: hex('#bb9af7'), green: hex('#9ece6a'), red: hex('#f7768e'),
-  fg: hex('#c0caf5'), plum: hex('#52408a')
-};
-function ramp(f, stops) {
-  f = Math.min(1, Math.max(0, f));
-  const n = stops.length - 1, i = Math.min(n - 1, Math.floor(f * n)), t = f * n - i, a = stops[i], b = stops[i + 1];
-  return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
-}
-const COOL = [T.deep, T.mid, T.blue, T.cyan];
+/* ---------- Instrument colour helpers ---------- */
+const P = window.LabPalette;
+const T = {deep:P.rgb.background, bg:P.rgb.surface, mid:P.rgb.darkSage, blue:P.rgb.slate,
+  cyan:P.rgb.ink, purple:P.rgb.oxide, green:P.rgb.sage, red:P.rgb.rust, fg:P.rgb.paper, plum:P.rgb.darkRust};
+const ramp = P.ramp;
+const COOL = [T.deep, P.rgb.darkSlate, T.blue, T.cyan];
 const VIOLET = [T.deep, T.plum, T.purple, T.fg];
-const LEAF = [T.deep, [46, 74, 60], T.green, T.cyan];
+const LEAF = [T.deep, P.rgb.darkSage, T.green, T.cyan];
 
 /* ---------- Static project thumbnails ---------- */
 function field(canvas, mode) {
@@ -55,7 +48,7 @@ function field(canvas, mode) {
           const z = Math.sqrt(radius * radius - rr) / radius, nx = xx / radius, ny = -yy / radius;
           const d = Math.max(0, .35 * nx + .5 * ny + .79 * z), spec = Math.pow(Math.max(0, -.25 * nx + .4 * ny + .88 * z), 35);
           c = ramp(d * .85 + spec * .6, VIOLET);
-        } else { const f = .5 + .5 * Math.cos(50 * r); c = [22 + 6 * f, 22 + 6 * f, 34 + 10 * f]; }
+        } else { const f = .5 + .5 * Math.cos(50 * r); c = [25 + 6 * f, 27 + 6 * f, 26 + 6 * f]; }
         break;
       }
     }
@@ -115,12 +108,12 @@ function slit() {
     curve.push(I);
     for (let y = 0; y < h; y++) {
       const f = Math.pow(I, .55) * Math.exp(-(((y / h - .38) / .3) ** 8)), p = (y * w + x) * 4;
-      im.data[p] = 22 + 233 * f * color[0]; im.data[p + 1] = 22 + 233 * f * color[1]; im.data[p + 2] = 30 + 225 * f * color[2]; im.data[p + 3] = 255;
+      im.data[p] = 25 + 230 * f * color[0]; im.data[p + 1] = 27 + 228 * f * color[1]; im.data[p + 2] = 26 + 229 * f * color[2]; im.data[p + 3] = 255;
     }
   }
   ctx.putImageData(im, 0, 0);
-  ctx.fillStyle = '#16161e'; ctx.fillRect(0, h * .73, w, h * .27);
-  ctx.strokeStyle = '#7aa2f7'; ctx.lineWidth = 2; ctx.beginPath();
+  ctx.fillStyle = '#191b1a'; ctx.fillRect(0, h * .73, w, h * .27);
+  ctx.strokeStyle = '#d38b6c'; ctx.lineWidth = 2; ctx.beginPath();
   curve.forEach((v, x) => { const y = h * .97 - v * h * .21; x ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
   ctx.stroke();
 }
@@ -162,7 +155,7 @@ function initFilm() {
   function draw() {
     const d = Number(q('#filmD').value), n = Number(q('#filmN').value) / 100;
     q('#filmDValue').textContent = d + ' nm'; q('#filmNValue').textContent = n.toFixed(2);
-    ctx.fillStyle = '#16161e'; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = '#191b1a'; ctx.fillRect(0, 0, w, h);
     const stripH = h * .66;
     for (let x = 0; x < w; x++) {
       const th = (x / w) * 80 * Math.PI / 180, st = Math.sin(th) / n, ct = Math.sqrt(1 - st * st), acc = [0, 0, 0];
@@ -174,7 +167,7 @@ function initFilm() {
       ctx.fillStyle = `rgb(${rgb[0]},${rgb[1]},${rgb[2]})`; ctx.fillRect(x, 0, 1, stripH);
     }
     const top = stripH + 18, base = h - 14;
-    ctx.strokeStyle = '#7aa2f7'; ctx.lineWidth = 2; ctx.beginPath();
+    ctx.strokeStyle = '#d38b6c'; ctx.lineWidth = 2; ctx.beginPath();
     for (let x = 0; x < w; x++) {
       const l = 400 + 300 * x / w, R = Math.sin(2 * Math.PI * n * d / l) ** 2, y = base - R * (base - top);
       x ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
@@ -189,13 +182,13 @@ function initCA() {
   const c = q('#ca'), ctx = c.getContext('2d'), w = c.width, h = c.height;
   const src = document.createElement('canvas'); src.width = w; src.height = h;
   const s = src.getContext('2d');
-  s.fillStyle = '#16161e'; s.fillRect(0, 0, w, h);
-  s.strokeStyle = '#c0caf5'; s.lineWidth = 2;
+  s.fillStyle = '#191b1a'; s.fillRect(0, 0, w, h);
+  s.strokeStyle = '#e4e4e4'; s.lineWidth = 2;
   for (let x = 0; x <= w; x += 40) { s.beginPath(); s.moveTo(x, 0); s.lineTo(x, h); s.stroke(); }
   for (let y = 0; y <= h; y += 40) { s.beginPath(); s.moveTo(0, y); s.lineTo(w, y); s.stroke(); }
   s.lineWidth = 3;
   [60, 120, 180].forEach(r => { s.beginPath(); s.arc(w / 2, h / 2, r, 0, 7); s.stroke(); });
-  s.fillStyle = '#c0caf5'; s.font = '700 72px "JetBrains Mono", monospace'; s.textAlign = 'center'; s.textBaseline = 'middle';
+  s.fillStyle = '#e4e4e4'; s.font = '700 72px "JetBrains Mono", monospace'; s.textAlign = 'center'; s.textBaseline = 'middle';
   s.fillText('Aa', w / 2, h / 2);
   const sd = s.getImageData(0, 0, w, h).data, im = ctx.createImageData(w, h);
   function draw() {
@@ -223,7 +216,7 @@ function initNoise() {
     const a = hash(xi, yi), b = hash(xi + 1, yi), c2 = hash(xi, yi + 1), d = hash(xi + 1, yi + 1);
     return a + (b - a) * fx + (c2 - a) * fy + (a - b - c2 + d) * fx * fy;
   }
-  const STOPS = [T.deep, T.mid, T.blue, T.purple, T.fg];
+  const STOPS = [T.deep, P.rgb.darkSage, P.rgb.sage, P.rgb.stone, P.rgb.paper];
   function draw() {
     const oct = Number(q('#octaves').value), pers = Number(q('#persistence').value) / 100, ridged = q('#ridged').checked;
     q('#octavesValue').textContent = oct; q('#persistenceValue').textContent = pers.toFixed(2);
@@ -255,7 +248,7 @@ function initFractal() {
   const c = q('#fractal'), ctx = c.getContext('2d'), w = c.width, h = c.height, im = ctx.createImageData(w, h);
   const HOME = { x: -.55, y: 0, s: 3.2 };
   let view = { ...HOME }, queued = false;
-  const STOPS = [T.deep, T.mid, T.blue, T.purple, T.fg];
+  const STOPS = [T.deep, P.rgb.darkRust, P.rgb.rust, P.rgb.oxide, P.rgb.paper];
   function render() {
     queued = false;
     const max = Number(q('#iters').value), scale = view.s / w;
@@ -313,20 +306,20 @@ function initKuw() {
 
   function sampleImage() {
     const g = o.createLinearGradient(0, 0, 0, h * .62);
-    g.addColorStop(0, '#1a1b26'); g.addColorStop(.35, '#3d59a1'); g.addColorStop(.72, '#bb9af7'); g.addColorStop(1, '#ff9e64');
+    g.addColorStop(0, '#232623'); g.addColorStop(.35, '#45564d'); g.addColorStop(.72, '#a9b69e'); g.addColorStop(1, '#d38b6c');
     o.fillStyle = g; o.fillRect(0, 0, w, h);
     const sun = o.createRadialGradient(230, 108, 4, 230, 108, 70);
-    sun.addColorStop(0, 'rgba(255,230,180,.9)'); sun.addColorStop(1, 'rgba(255,158,100,0)');
+    sun.addColorStop(0, 'rgba(238,211,172,.9)'); sun.addColorStop(1, 'rgba(211,139,108,0)');
     o.fillStyle = sun; o.fillRect(0, 30, w, 120);
-    o.fillStyle = '#ffd7a1'; o.beginPath(); o.arc(230, 108, 22, 0, 7); o.fill();
+    o.fillStyle = '#e5c4a0'; o.beginPath(); o.arc(230, 108, 22, 0, 7); o.fill();
     const poly = (pts, col) => { o.fillStyle = col; o.beginPath(); pts.forEach((p, i) => i ? o.lineTo(p[0], p[1]) : o.moveTo(p[0], p[1])); o.closePath(); o.fill(); };
-    poly([[0, 124], [0, 106], [48, 80], [94, 112], [150, 64], [212, 118], [262, 90], [320, 114], [320, 124]], '#394b70');
-    poly([[0, 124], [0, 116], [70, 98], [140, 118], [200, 104], [320, 122], [320, 124]], '#2a3350');
-    const lake = o.createLinearGradient(0, 124, 0, h); lake.addColorStop(0, '#565f89'); lake.addColorStop(1, '#16161e');
+    poly([[0, 124], [0, 106], [48, 80], [94, 112], [150, 64], [212, 118], [262, 90], [320, 114], [320, 124]], '#59675b');
+    poly([[0, 124], [0, 116], [70, 98], [140, 118], [200, 104], [320, 122], [320, 124]], '#35443d');
+    const lake = o.createLinearGradient(0, 124, 0, h); lake.addColorStop(0, '#667b70'); lake.addColorStop(1, '#191b1a');
     o.fillStyle = lake; o.fillRect(0, 124, w, h - 124);
-    for (let i = 0; i < 14; i++) { o.fillStyle = `rgba(255,215,161,${.55 - i * .035})`; o.fillRect(212 + Math.sin(i * 1.7) * 9, 127 + i * 5, 36 - i * 1.7, 2.5); }
-    poly([[0, 200], [0, 156], [40, 148], [92, 170], [124, 200]], '#16161e');
-    [[18, 148, 34], [44, 144, 38], [72, 156, 30]].forEach(([x, y, hh]) => poly([[x, y - hh], [x - 11, y + 4], [x + 11, y + 4]], '#16161e'));
+    for (let i = 0; i < 14; i++) { o.fillStyle = `rgba(229,196,160,${.55 - i * .035})`; o.fillRect(212 + Math.sin(i * 1.7) * 9, 127 + i * 5, 36 - i * 1.7, 2.5); }
+    poly([[0, 200], [0, 156], [40, 148], [92, 170], [124, 200]], '#191b1a');
+    [[18, 148, 34], [44, 144, 38], [72, 156, 30]].forEach(([x, y, hh]) => poly([[x, y - hh], [x - 11, y + 4], [x + 11, y + 4]], '#191b1a'));
     const im = o.getImageData(0, 0, w, h);
     for (let i = 0; i < im.data.length; i += 4) { const n = (Math.random() - .5) * 36; im.data[i] += n; im.data[i + 1] += n; im.data[i + 2] += n; }
     o.putImageData(im, 0, 0);
@@ -403,7 +396,7 @@ function initKuw() {
     q('#kuwSplitValue').textContent = Math.round(split * 100) + '%';
     ctx.drawImage(orig, 0, 0);
     ctx.save(); ctx.beginPath(); ctx.rect(sx, 0, w - sx, h); ctx.clip(); ctx.drawImage(fc, 0, 0); ctx.restore();
-    ctx.fillStyle = '#7aa2f7'; ctx.fillRect(sx - 1, 0, 2, h);
+    ctx.fillStyle = '#d38b6c'; ctx.fillRect(sx - 1, 0, 2, h);
   }
   function run() {
     const r = Number(q('#kuwR').value), cap = q('#kuwCaption');
@@ -424,7 +417,7 @@ function initKuw() {
     const img = new Image(), url = URL.createObjectURL(file);
     img.onload = () => {
       const s = Math.max(w / img.width, h / img.height);
-      o.fillStyle = '#16161e'; o.fillRect(0, 0, w, h);
+      o.fillStyle = '#191b1a'; o.fillRect(0, 0, w, h);
       o.drawImage(img, (w - img.width * s) / 2, (h - img.height * s) / 2, img.width * s, img.height * s);
       URL.revokeObjectURL(url); prepare(); run();
     };
@@ -456,11 +449,11 @@ vec2 map(vec3 p){
 vec3 calcNormal(vec3 p){vec2 e=vec2(1.,-1.)*.0005;return normalize(e.xyy*map(p+e.xyy).x+e.yyx*map(p+e.yyx).x+e.yxy*map(p+e.yxy).x+e.xxx*map(p+e.xxx).x);}
 float softShadow(vec3 ro,vec3 rd){float res=1.,t=.03;for(int i=0;i<48;i++){float h=map(ro+rd*t).x;res=min(res,10.*h/t);t+=clamp(h,.02,.4);if(res<.002||t>10.)break;}res=clamp(res,0.,1.);return res*res*(3.-2.*res);}
 float calcAO(vec3 p,vec3 n){float occ=0.,sca=1.;for(int i=0;i<5;i++){float hr=.01+.14*float(i)/4.;float dd=map(p+n*hr).x;occ+=(hr-dd)*sca;sca*=.85;}return clamp(1.-2.2*occ,0.,1.);}
-const vec3 HOR=vec3(.20,.18,.33);
+const vec3 HOR=vec3(.19,.20,.18);
 vec3 sky(vec3 rd,vec3 L){
-  vec3 col=mix(HOR,vec3(.05,.06,.14),pow(clamp(rd.y,0.,1.),.45));
-  if(rd.y<0.) col=mix(HOR,vec3(.03,.03,.06),clamp(-rd.y*4.,0.,1.));
-  float s=max(dot(rd,L),0.); col+=vec3(1.,.78,.5)*(pow(s,96.)*2.5+pow(s,8.)*.18);
+  vec3 col=mix(HOR,vec3(.075,.085,.078),pow(clamp(rd.y,0.,1.),.45));
+  if(rd.y<0.) col=mix(HOR,vec3(.035,.037,.033),clamp(-rd.y*4.,0.,1.));
+  float s=max(dot(rd,L),0.); col+=vec3(1.,.91,.80)*(pow(s,96.)*2.5+pow(s,8.)*.18);
   return col;
 }
 float D_GGX(float nh,float a){float a2=a*a;float d=nh*nh*(a2-1.)+1.;return a2/(3.14159*d*d);}
@@ -477,18 +470,18 @@ void main(){
   vec3 col;
   if(hit){
     vec3 p=ro+rd*t,n=calcNormal(p),v=-rd,alb;float rough=uRough,metal=uMetal;
-    if(h.y<.5){float ck=mod(floor(p.x)+floor(p.z),2.);alb=mix(vec3(.02,.022,.045),vec3(.055,.06,.1),ck);alb=mix(alb,vec3(.04,.045,.08),smoothstep(8.,20.,t));rough=.55;metal=0.;}
-    else if(h.y<1.5) alb=vec3(.195,.361,.929);
-    else if(h.y<2.5) alb=vec3(.497,.323,.929);
-    else alb=vec3(.342,.617,.144);
+    if(h.y<.5){float ck=mod(floor(p.x)+floor(p.z),2.);alb=mix(vec3(.055,.058,.052),vec3(.075,.078,.071),ck);alb=mix(alb,vec3(.065,.068,.062),smoothstep(8.,20.,t));rough=.55;metal=0.;}
+    else if(h.y<1.5) alb=vec3(.53,.19,.10);
+    else if(h.y<2.5) alb=vec3(.70,.65,.53);
+    else alb=vec3(.20,.32,.28);
     vec3 F0=mix(vec3(.04),alb,metal),diffc=alb*(1.-metal);
     float sh=uShadow>.5?softShadow(p+n*.002,L):1.,ao=uAO>.5?calcAO(p,n):1.;
     vec3 H=normalize(L+v);
     float nl=max(dot(n,L),0.),nv=max(dot(n,v),.001),nh=max(dot(n,H),0.),vh=max(dot(v,H),0.);
     vec3 F=F0+(1.-F0)*pow(1.-vh,5.); float a=max(rough*rough,.02);
     vec3 spec=D_GGX(nh,a)*G_Smith(nv,nl,rough)*F/(4.*nv*max(nl,.001)+.001);
-    col=(diffc/3.14159*(1.-F)+spec)*vec3(1.,.9,.75)*3.2*nl*sh;
-    vec3 amb=mix(vec3(.025,.025,.05),vec3(.12,.12,.2),n.y*.5+.5);
+    col=(diffc/3.14159*(1.-F)+spec)*vec3(1.,.94,.85)*3.2*nl*sh;
+    vec3 amb=mix(vec3(.035,.038,.033),vec3(.17,.18,.15),n.y*.5+.5);
     col+=diffc*amb*ao;
     vec3 env=mix(sky(reflect(rd,n),L),amb*2.,rough*rough*.8);
     vec3 Fe=F0+(max(vec3(1.-rough),F0)-F0)*pow(1.-nv,5.);

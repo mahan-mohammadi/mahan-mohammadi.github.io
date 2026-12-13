@@ -44,3 +44,7 @@ No tokens or private repositories are requested.
 ## Verification
 
 Chromium browser tests used inline-loaded copies of the actual HTML, CSS and JavaScript with simulated GitHub responses. Verified all 19 tabs, momentum controls, keyboard navigation, project filters, repository filtering and fallback, hero pause, mobile layout and reduced-motion behavior. Live GitHub API and deployed GitHub Pages are not verified in this environment.
+
+### V4.1 — unified instrument colors
+
+`palette.js` defines shared charcoal, paper, oxide, sage and mineral tones. Canvas simulations, scalar-field ramps, charts, procedural test imagery, and the WebGL renderer use the revised visual language. Wavelength-dependent colors, channel-separation colors, and uploaded image colors remain intact; no blanket color filter is applied.
